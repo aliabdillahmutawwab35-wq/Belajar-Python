@@ -132,62 +132,126 @@
 
     <script>
         const examTopics = [
-            { title: "Ujian Pengenalan Python", questions: [
-                { q: "Fungsi untuk menampilkan teks ke layar?", answers: ["print"], explain: "print() adalah output dasar di Python." },
-                { q: "Simbol untuk komentar satu baris?", answers: ["#"], explain: "Tanda pagar # memulai komentar." },
-                { q: "Ekstensi file Python?", answers: [".py", "py"], explain: "File Python berakhiran .py" },
-                { q: "Hasil dari print(2 + 3)?", answers: ["5"], explain: "Python menghitung 2+3 sama dengan 5." },
-                { q: "Apakah komentar dieksekusi oleh Python? (jawab ya/tidak)", answers: ["tidak", "no"], explain: "Komentar hanya catatan, tidak dijalankan." }
-            ]},
-            { title: "Ujian Variabel & Tipe Data", questions: [
-                { q: "Tipe data untuk menyimpan teks?", answers: ["string", "str"], explain: "String menyimpan kumpulan karakter." },
-                { q: "Tipe data untuk nilai True atau False?", answers: ["boolean", "bool"], explain: "Boolean mewakili nilai kebenaran." },
-                { q: "Tipe data untuk bilangan desimal (3.14)?", answers: ["float"], explain: "Float digunakan untuk bilangan pecahan." },
-                { q: "Tipe data untuk bilangan bulat (20)?", answers: ["integer", "int"], explain: "Integer digunakan untuk bilangan tanpa koma." },
-                { q: "Awal penulisan f-string?", answers: ["f"], explain: "F-string diawali huruf f." }
-            ]},
-            { title: "Ujian Operator", questions: [
-                { q: "Simbol operator perkalian?", answers: ["*"], explain: "Bintang (*) digunakan untuk perkalian." },
-                { q: "Hasil dari 10 // 4?", answers: ["2"], explain: "Pembagian bulat membuang sisa." },
-                { q: "Operator sisa bagi (modulus)?", answers: ["%"], explain: "Tanda % memberikan sisa pembagian." },
-                { q: "Hasil dari 2 ** 3?", answers: ["8"], explain: "2 pangkat 3 adalah 2 x 2 x 2 = 8." },
-                { q: "Hasil dari 5 + 3 * 2?", answers: ["11"], explain: "Perkalian dikerjakan dulu: 3*2=6, lalu 5+6=11." }
-            ]},
-            { title: "Ujian Seleksi Kondisi", questions: [
-                { q: "Keyword percabangan utama?", answers: ["if"], explain: "if mengevaluasi kondisi pertama." },
-                { q: "Keyword kondisi alternatif (else if)?", answers: ["elif"], explain: "elif adalah singkatan else if." },
-                { q: "Keyword jika semua kondisi di atas salah?", answers: ["else"], explain: "else adalah cabang cadangan terakhir." },
-                { q: "Operator 'sama dengan' untuk perbandingan?", answers: ["=="], explain: "== membandingkan dua nilai." },
-                { q: "Operator logika jika kedua kondisi harus benar?", answers: ["and"], explain: "and bernilai True hanya jika keduanya benar." }
-            ]},
-            { title: "Ujian Perulangan", questions: [
-                { q: "Keyword perulangan yang sering memakai range?", answers: ["for"], explain: "for i in range(x) sering dipakai." },
-                { q: "Fungsi pembangkit urutan angka?", answers: ["range"], explain: "range() menghasilkan urutan iterasi." },
-                { q: "Perulangan yang berjalan selama kondisi True?", answers: ["while"], explain: "while terus berjalan selama benar." },
-                { q: "Berapa kali 'Halo' dicetak oleh for i in range(3)?", answers: ["3"], explain: "range(3) menghasilkan 0, 1, 2, total 3 kali." },
-                { q: "Keyword untuk menghentikan perulangan lebih awal?", answers: ["break"], explain: "break menghentikan perulangan seketika." }
-            ]},
-            { title: "Ujian Fungsi", questions: [
-                { q: "Keyword untuk membuat fungsi?", answers: ["def"], explain: "def mendefinisikan fungsi." },
-                { q: "Keyword untuk mengembalikan nilai dari fungsi?", answers: ["return"], explain: "return mengirim hasil keluar fungsi." },
-                { q: "Fungsi untuk menghitung panjang data?", answers: ["len"], explain: "len() singkatan dari length." },
-                { q: "Hasil dari len(\"Python\")?", answers: ["6"], explain: "Kata Python terdiri dari 6 karakter." },
-                { q: "Nama variabel dalam definisi fungsi disebut?", answers: ["parameter"], explain: "Parameter adalah variabel penerima nilai di fungsi." }
-            ]},
-            { title: "Ujian List & Dictionary", questions: [
-                { q: "Tanda kurung untuk List?", answers: ["[]", "[ ]"], explain: "List memakai kurung siku." },
-                { q: "Method menambah item di akhir List?", answers: ["append"], explain: "list.append(x) menambah data." },
-                { q: "Tipe data pasangan key-value?", answers: ["dictionary", "dict"], explain: "Dictionary memakai kurung kurawal {}." },
-                { q: "Indeks pertama di Python dimulai dari?", answers: ["0"], explain: "Indexing di Python selalu mulai dari nol." },
-                { q: "Hasil dari len([1, 2, 3])?", answers: ["3"], explain: "List berisi 3 item." }
-            ]},
-            { title: "Ujian OOP Dasar", questions: [
-                { q: "Keyword untuk membuat class?", answers: ["class"], explain: "class digunakan sebagai blueprint." },
-                { q: "Method konstruktor otomatis?", answers: ["__init__"], explain: "Init berjalan saat object dibuat." },
-                { q: "Parameter yang merujuk object sendiri?", answers: ["self"], explain: "self merujuk ke instance saat ini." },
-                { q: "Hasil pembuatan dari class disebut?", answers: ["object", "objek", "instance"], explain: "Object adalah hasil nyata dari class." },
-                { q: "Keyword di dalam class untuk mendefinisikan fungsi/method?", answers: ["def"], explain: "def mendefinisikan method di dalam class." }
-            ]}
+            {
+                title: "Ujian Pengenalan Python",
+                questions: [
+                    { q: "Fungsi untuk menampilkan teks ke layar?", answers: ["print"], explain: "print() adalah output dasar di Python." },
+                    { q: "Simbol untuk komentar satu baris?", answers: ["#"], explain: "Tanda pagar # memulai komentar." },
+                    { q: "Ekstensi file Python?", answers: [".py", "py"], explain: "File Python berakhiran .py" },
+                    { q: "Hasil dari print(2 + 3)?", answers: ["5"], explain: "Python menghitung 2+3 sama dengan 5." },
+                    { q: "Apakah komentar dieksekusi oleh Python? (jawab ya/tidak)", answers: ["tidak", "no"], explain: "Komentar hanya catatan, tidak dijalankan." },
+                    { q: "Untuk apa fungsi print()?", answers: ["menampilkan", "mencetak", "output"], explain: "print() menampilkan data ke layar." },
+                    { q: "Nama bahasa yang dikenal sederhana dan mudah dipelajari?", answers: ["python"], explain: "Python terkenal mudah dibaca dan dipelajari." },
+                    { q: "Hasil dari print(5 + 3)?", answers: ["8"], explain: "Python menghitung 5+3 sama dengan 8." },
+                    { q: "Apa fungsi dari komentar dalam kode?", answers: ["catatan", "komentar"], explain: "Komentar berfungsi sebagai catatan penjelas." },
+                    { q: "Fungsi untuk mengambil input dari keyboard?", answers: ["input"], explain: "input() digunakan untuk mengambil input pengguna." }
+                ]
+            },
+            {
+                title: "Ujian Variabel & Tipe Data",
+                questions: [
+                    { q: "Tipe data untuk menyimpan teks?", answers: ["string", "str"], explain: "String menyimpan kumpulan karakter." },
+                    { q: "Tipe data untuk nilai True atau False?", answers: ["boolean", "bool"], explain: "Boolean mewakili nilai kebenaran." },
+                    { q: "Tipe data untuk bilangan desimal (3.14)?", answers: ["float"], explain: "Float digunakan untuk bilangan pecahan." },
+                    { q: "Tipe data untuk bilangan bulat (20)?", answers: ["integer", "int"], explain: "Integer digunakan untuk bilangan tanpa koma." },
+                    { q: "Awal penulisan f-string?", answers: ["f"], explain: "F-string diawali huruf f." },
+                    { q: "Apa nama variabel jika ditulis 'nama = \"Budi\"'?", answers: ["nama"], explain: "Variabel adalah wadah untuk menyimpan data." },
+                    { q: "Untuk apa variabel dalam program?", answers: ["menyimpan data", "menyimpan", "wadah"], explain: "Variabel berfungsi sebagai tempat penyimpanan data." },
+                    { q: "Kode 'umur = 20' menyimpan tipe data?", answers: ["integer", "int"], explain: "20 adalah bilangan bulat tanpa koma." },
+                    { q: "Kode 'aktif = True' menyimpan tipe data?", answers: ["boolean", "bool"], explain: "True dan False adalah nilai kebenaran." },
+                    { q: "Tipe data yang digunakan untuk menyimpan teks dengan kutip?", answers: ["string", "str"], explain: "String adalah tipe data untuk sekumpulan karakter." }
+                ]
+            },
+            {
+                title: "Ujian Operator",
+                questions: [
+                    { q: "Simbol operator perkalian?", answers: ["*"], explain: "Bintang (*) digunakan untuk perkalian." },
+                    { q: "Hasil dari 10 // 4?", answers: ["2"], explain: "Pembagian bulat membuang sisa." },
+                    { q: "Operator sisa bagi (modulus)?", answers: ["%"], explain: "Tanda % memberikan sisa pembagian." },
+                    { q: "Hasil dari 2 ** 3?", answers: ["8"], explain: "2 pangkat 3 adalah 2 x 2 x 2 = 8." },
+                    { q: "Hasil dari 5 + 3 * 2?", answers: ["11"], explain: "Perkalian dikerjakan dulu: 3*2=6, lalu 5+6=11." },
+                    { q: "Operator untuk pemangkatan?", answers: ["**"], explain: "Dua bintang (**) adalah operator pangkat." },
+                    { q: "Operator pembagian biasa menghasilkan float?", answers: ["/"], explain: "Tanda slash (/) adalah pembagian biasa." },
+                    { q: "Operator pembanding lebih besar?", answers: [">"], explain: "Tanda > mengecek nilai lebih besar." },
+                    { q: "Operator pembanding tidak sama dengan?", answers: ["!="], explain: "Tanda != mengecek ketidaksamaan." },
+                    { q: "Hasil dari 10 % 3?", answers: ["1"], explain: "10 dibagi 3 sisanya adalah 1." }
+                ]
+            },
+            {
+                title: "Ujian Seleksi Kondisi",
+                questions: [
+                    { q: "Keyword percabangan utama?", answers: ["if"], explain: "if mengevaluasi kondisi pertama." },
+                    { q: "Keyword kondisi alternatif (else if)?", answers: ["elif"], explain: "elif adalah singkatan else if." },
+                    { q: "Keyword jika semua kondisi di atas salah?", answers: ["else"], explain: "else adalah cabang cadangan terakhir." },
+                    { q: "Operator 'sama dengan' untuk perbandingan?", answers: ["=="], explain: "== membandingkan dua nilai." },
+                    { q: "Operator 'lebih besar atau sama dengan'?", answers: [">="], explain: ">= mengecek nilai lebih besar atau setara." },
+                    { q: "Blok if di Python ditandai dengan spasi menjorok yang disebut?", answers: ["indentasi", "indentation"], explain: "Indentasi memisahkan blok kode." },
+                    { q: "Jika umur = 20, nilai kondisi 'umur >= 18' adalah?", answers: ["true", "benar"], explain: "20 lebih besar dari 18 sehingga bernilai True." },
+                    { q: "Operator logika jika kedua kondisi harus benar?", answers: ["and"], explain: "and bernilai True hanya jika keduanya benar." },
+                    { q: "Operator logika jika salah satu kondisi boleh benar?", answers: ["or"], explain: "or bernilai True jika minimal satu benar." },
+                    { q: "Operator untuk membalikkan nilai boolean?", answers: ["not"], explain: "not mengubah True jadi False dan sebaliknya." }
+                ]
+            },
+            {
+                title: "Ujian Perulangan",
+                questions: [
+                    { q: "Keyword perulangan yang sering memakai range?", answers: ["for"], explain: "for i in range(x) sering dipakai." },
+                    { q: "Fungsi pembangkit urutan angka?", answers: ["range"], explain: "range() menghasilkan urutan iterasi." },
+                    { q: "Perulangan yang berjalan selama kondisi True?", answers: ["while"], explain: "while terus berjalan selama benar." },
+                    { q: "Berapa kali 'Halo' dicetak oleh for i in range(3)?", answers: ["3"], explain: "range(3) menghasilkan 0, 1, 2, total 3 kali." },
+                    { q: "Angka yang dihasilkan range(3)?", answers: ["0 1 2", "0,1,2", "0, 1, 2"], explain: "range(3) dimulai dari 0 sampai sebelum 3." },
+                    { q: "Keyword untuk menghentikan perulangan lebih awal?", answers: ["break"], explain: "break menghentikan perulangan seketika." },
+                    { q: "Keyword untuk melewati satu putaran dan lanjut ke berikutnya?", answers: ["continue"], explain: "continue melompat ke iterasi selanjutnya." },
+                    { q: "Angka yang dihasilkan range(1, 4)?", answers: ["1 2 3", "1,2,3", "1, 2, 3"], explain: "range(1,4) menghasilkan 1, 2, dan 3." },
+                    { q: "Perulangan while berhenti ketika kondisinya bernilai?", answers: ["false", "salah"], explain: "while berhenti saat kondisi tidak lagi benar." },
+                    { q: "Apa yang terjadi jika kondisi while selalu True?", answers: ["perulangan tak terbatas", "infinite loop", "tak terbatas"], explain: "Kondisi yang tidak pernah salah membuat loop berjalan terus." }
+                ]
+            },
+            {
+                title: "Ujian Fungsi",
+                questions: [
+                    { q: "Keyword untuk membuat fungsi?", answers: ["def"], explain: "def mendefinisikan fungsi." },
+                    { q: "Keyword untuk mengembalikan nilai dari fungsi?", answers: ["return"], explain: "return mengirim hasil keluar fungsi." },
+                    { q: "Fungsi untuk menghitung panjang data?", answers: ["len"], explain: "len() singkatan dari length." },
+                    { q: "Hasil dari len(\"Python\")?", answers: ["6"], explain: "Kata Python terdiri dari 6 karakter." },
+                    { q: "Nama variabel dalam definisi fungsi disebut?", answers: ["parameter"], explain: "Parameter adalah variabel penerima nilai di fungsi." },
+                    { q: "Nilai yang dikirim saat fungsi dipanggil disebut?", answers: ["argumen", "argument"], explain: "Argumen adalah nilai nyata yang dikirim ke fungsi." },
+                    { q: "Fungsi untuk mengubah teks jadi huruf kapital semua?", answers: ["upper"], explain: "upper() mengubah string menjadi huruf besar." },
+                    { q: "Fungsi untuk mengubah teks jadi huruf kecil semua?", answers: ["lower"], explain: "lower() mengubah string menjadi huruf kecil." },
+                    { q: "Hasil dari fungsi def tambah(a,b): return a+b jika dipanggil tambah(2,3)?", answers: ["5"], explain: "2 + 3 menghasilkan 5." },
+                    { q: "Kata kunci untuk mendefinisikan fungsi tanpa nama (anonymous)?", answers: ["lambda"], explain: "lambda membuat fungsi kecil tanpa nama." }
+                ]
+            },
+            {
+                title: "Ujian List & Dictionary",
+                questions: [
+                    { q: "Tanda kurung untuk List?", answers: ["[]", "[ ]"], explain: "List memakai kurung siku." },
+                    { q: "Method menambah item di akhir List?", answers: ["append"], explain: "list.append(x) menambah data." },
+                    { q: "Tipe data pasangan key-value?", answers: ["dictionary", "dict"], explain: "Dictionary memakai kurung kurawal {}." },
+                    { q: "Tanda kurung untuk Tuple?", answers: ["()", "( )"], explain: "Tuple memakai kurung biasa dan isinya tak bisa diubah." },
+                    { q: "Fungsi untuk menghitung jumlah item List?", answers: ["len"], explain: "len() menghitung panjang daftar." },
+                    { q: "Indeks pertama di Python dimulai dari?", answers: ["0"], explain: "Indexing di Python selalu mulai dari nol." },
+                    { q: "Hasil dari len([1, 2, 3])?", answers: ["3"], explain: "List berisi 3 item." },
+                    { q: "Cara mengakses item ke-2 dari list buah?", answers: ["buah[1]"], explain: "Index 1 adalah item kedua." },
+                    { q: "Method untuk menghapus item terakhir List?", answers: ["pop"], explain: "pop() mengembalikan dan menghapus item terakhir." },
+                    { q: "Apa arti key pada dictionary?", answers: ["kunci", "penunjuk", "identifier"], explain: "Key adalah penunjuk untuk mengakses value." }
+                ]
+            },
+            {
+                title: "Ujian OOP Dasar",
+                questions: [
+                    { q: "Keyword untuk membuat class?", answers: ["class"], explain: "class digunakan sebagai blueprint." },
+                    { q: "Method konstruktor otomatis?", answers: ["__init__"], explain: "Init berjalan saat object dibuat." },
+                    { q: "Parameter yang merujuk object sendiri?", answers: ["self"], explain: "self merujuk ke instance saat ini." },
+                    { q: "Hasil pembuatan dari class disebut?", answers: ["object", "objek", "instance"], explain: "Object adalah hasil nyata dari class." },
+                    { q: "Keyword di dalam class untuk mendefinisikan fungsi/method?", answers: ["def"], explain: "def mendefinisikan method di dalam class." },
+                    { q: "Apa nama atribut yang terdefinisi di __init__?", answers: ["merk", "warna", "self"], explain: "Atribut disimpan di __init__." },
+                    { q: "Keyword untuk mengakses atribut di dalam method?", answers: ["self"], explain: "self merujuk ke object itu sendiri." },
+                    { q: "Apa itu blueprint dalam pemrograman?", answers: ["class"], explain: "Blueprint untuk membuat object." },
+                    { q: "Method untuk menampilkan informasi object?", answers: ["info"], explain: "Method info menampilkan detail object." },
+                    { q: "Apa nama parameter pertama di method instance?", answers: ["self"], explain: "self adalah parameter pertama setiap method instance." }
+                ]
+            }
         ];
 
         let currentExamIdx = null;
@@ -228,7 +292,7 @@
                 <article class="question" id="q-${i}">
                     <div class="q-top">
                         <div class="q-num">${i + 1}</div>
-                        <div class="q-text">${escapeHtml(q.q)}</div>
+                        <div class="q-text">${q.q}</div>
                     </div>
                     <div class="answer-row">
                         <input class="answer-input" id="input-${i}" type="text" placeholder="Ketik jawabanmu..." autocomplete="off">
@@ -250,10 +314,6 @@
             return s.toLowerCase().trim().replace(/\s+/g, ' ');
         }
 
-        function escapeHtml(s) {
-            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-        }
-
         function checkAnswer(index) {
             const q = examTopics[currentExamIdx].questions[index];
             const input = document.getElementById('input-' + index);
@@ -267,7 +327,7 @@
             const ok = q.answers.some(a => normalize(a) === val);
             if (ok) {
                 fb.className = 'q-feedback correct';
-                fb.innerHTML = 'Benar! <span class="explain">' + escapeHtml(q.explain) + '</span>';
+                fb.innerHTML = 'Benar! <span class="explain">' + q.explain + '</span>';
                 fb.style.display = 'block';
                 input.disabled = true;
                 btn.disabled = true;

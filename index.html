@@ -26,245 +26,59 @@
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         html { scroll-behavior: smooth; }
-        body {
-            background: var(--bg);
-            color: var(--text);
-            font-family: var(--font);
-            line-height: 1.65;
-            min-height: 100vh;
-        }
+        body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.65; min-height: 100vh; }
         button { font-family: inherit; }
-
-        /* Header */
-        .site-header {
-            position: sticky;
-            top: 0;
-            z-index: 20;
-            background: rgba(14, 16, 24, 0.92);
-            backdrop-filter: blur(8px);
-            border-bottom: 1px solid var(--border);
-        }
-        .header-inner {
-            max-width: 1080px;
-            margin: 0 auto;
-            padding: 14px 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 800;
-            font-size: 1.15rem;
-            color: var(--bright);
-        }
-        .brand .logo {
-            width: 34px;
-            height: 34px;
-            border-radius: 8px;
-            background: linear-gradient(135deg, var(--blue), var(--green));
-            display: grid;
-            place-items: center;
-            font-family: var(--mono);
-            font-weight: 700;
-            color: #0e1018;
-            font-size: 0.85rem;
-        }
-        .main-nav {
-            display: flex;
-            gap: 8px;
-            background: var(--panel);
-            padding: 5px;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-        }
-        .nav-btn {
-            border: none;
-            background: transparent;
-            color: var(--text-dim);
-            font-weight: 600;
-            font-size: 0.9rem;
-            padding: 8px 18px;
-            border-radius: 7px;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
-            transition: background 0.18s, color 0.18s;
-        }
+        .site-header { position: sticky; top: 0; z-index: 20; background: rgba(14,16,24,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+        .header-inner { max-width: 1080px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; color: var(--bright); }
+        .brand .logo { width: 34px; height: 34px; border-radius: 8px; background: linear-gradient(135deg, var(--blue), var(--green)); display: grid; place-items: center; font-family: var(--mono); font-weight: 700; color: #0e1018; font-size: 0.85rem; }
+        .main-nav { display: flex; gap: 8px; background: var(--panel); padding: 5px; border-radius: 10px; border: 1px solid var(--border); }
+        .nav-btn { border: none; background: transparent; color: var(--text-dim); font-weight: 600; font-size: 0.9rem; padding: 8px 18px; border-radius: 7px; cursor: pointer; text-decoration: none; display: inline-block; transition: background 0.18s, color 0.18s; }
         .nav-btn:hover { color: var(--bright); }
         .nav-btn.active { background: var(--blue); color: #0e1018; }
-        .nav-btn:focus-visible, button:focus-visible {
-            outline: 3px solid var(--yellow);
-            outline-offset: 2px;
-        }
-
-        /* Layout */
+        .nav-btn:focus-visible, button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
         .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 60px; }
         .page-intro { margin-bottom: 28px; }
-        .page-intro h1 {
-            font-size: clamp(1.5rem, 3vw, 2.1rem);
-            color: var(--bright);
-            line-height: 1.25;
-            margin-bottom: 8px;
-        }
+        .page-intro h1 { font-size: clamp(1.5rem, 3vw, 2.1rem); color: var(--bright); line-height: 1.25; margin-bottom: 8px; }
         .page-intro p { color: var(--text-dim); max-width: 62ch; }
-
-        .learn-layout {
-            display: grid;
-            grid-template-columns: 250px 1fr;
-            gap: 26px;
-            align-items: start;
-        }
-        .topic-nav {
-            position: sticky;
-            top: 86px;
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-        .topic-nav .nav-label {
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: var(--text-dim);
-            padding: 8px 10px 6px;
-            letter-spacing: 0.04em;
-        }
-        .topic-btn {
-            text-align: left;
-            border: none;
-            background: transparent;
-            color: var(--text);
-            padding: 10px 12px;
-            border-radius: 7px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: background 0.15s, color 0.15s;
-        }
+        .learn-layout { display: grid; grid-template-columns: 250px 1fr; gap: 26px; align-items: start; }
+        .topic-nav { position: sticky; top: 86px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; display: flex; flex-direction: column; gap: 4px; }
+        .topic-nav .nav-label { font-size: 0.72rem; font-weight: 700; color: var(--text-dim); padding: 8px 10px 6px; letter-spacing: 0.04em; }
+        .topic-btn { text-align: left; border: none; background: transparent; color: var(--text); padding: 10px 12px; border-radius: 7px; font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: background 0.15s, color 0.15s; }
         .topic-btn:hover { background: var(--panel-2); color: var(--bright); }
         .topic-btn.active { background: var(--panel-2); color: var(--blue); font-weight: 700; box-shadow: inset 3px 0 0 var(--blue); }
-
-        .topic-content {
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 30px;
-            min-height: 400px;
-        }
+        .topic-content { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; min-height: 400px; }
         .topic-panel { display: none; }
         .topic-panel.active { display: block; animation: fade 0.25s ease; }
         @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-
-        .topic-panel h2 {
-            font-size: 1.35rem;
-            color: var(--bright);
-            margin-bottom: 14px;
-        }
-        .topic-panel h3 {
-            font-size: 1.02rem;
-            color: var(--blue);
-            margin: 22px 0 8px;
-        }
+        .topic-panel h2 { font-size: 1.35rem; color: var(--bright); margin-bottom: 14px; }
+        .topic-panel h3 { font-size: 1.02rem; color: var(--blue); margin: 22px 0 8px; }
         .topic-panel p { margin-bottom: 12px; }
         .topic-panel ul { margin: 0 0 14px 20px; }
         .topic-panel li { margin-bottom: 6px; }
         .topic-panel strong { color: var(--bright); }
-        .topic-panel code.inline {
-            font-family: var(--mono);
-            background: var(--panel-2);
-            border: 1px solid var(--border);
-            padding: 1px 6px;
-            border-radius: 5px;
-            font-size: 0.88em;
-            color: var(--yellow);
-        }
-        .code-block {
-            background: #0a0c12;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 16px 18px;
-            margin: 14px 0 18px;
-            overflow-x: auto;
-        }
-        .code-block pre {
-            font-family: var(--mono);
-            font-size: 0.88rem;
-            line-height: 1.65;
-            color: #d7dcef;
-            white-space: pre;
-        }
+        .topic-panel code.inline { font-family: var(--mono); background: var(--panel-2); border: 1px solid var(--border); padding: 1px 6px; border-radius: 5px; font-size: 0.88em; color: var(--yellow); }
+        .code-block { background: #0a0c12; border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; margin: 14px 0 18px; overflow-x: auto; }
+        .code-block pre { font-family: var(--mono); font-size: 0.88rem; line-height: 1.65; color: #d7dcef; white-space: pre; }
         .code-block .c { color: #6b7394; }
         .code-block .k { color: var(--red); }
         .code-block .s { color: var(--green); }
         .code-block .f { color: var(--blue); }
         .code-block .n { color: var(--yellow); }
-        .note {
-            background: rgba(122, 162, 247, 0.08);
-            border-left: 3px solid var(--blue);
-            border-radius: 0 8px 8px 0;
-            padding: 12px 16px;
-            margin: 16px 0;
-            font-size: 0.92rem;
-        }
+        .note { background: rgba(122, 162, 247, 0.08); border-left: 3px solid var(--blue); border-radius: 0 8px 8px 0; padding: 12px 16px; margin: 16px 0; font-size: 0.92rem; }
         .note strong { color: var(--blue); }
-
-        .learn-footer-nav {
-            display: flex;
-            justify-content: space-between;
-            gap: 12px;
-            margin-top: 26px;
-            padding-top: 20px;
-            border-top: 1px solid var(--border);
-        }
-        .ghost-btn {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text);
-            padding: 9px 18px;
-            border-radius: 7px;
-            font-weight: 600;
-            font-size: 0.88rem;
-            cursor: pointer;
-            transition: border-color 0.15s, color 0.15s;
-        }
+        .meta-box { background: var(--panel-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; margin: 14px 0; font-size: 0.9rem; }
+        .meta-box h4 { font-size: 0.85rem; color: var(--blue); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+        .meta-box p { margin-bottom: 4px; color: var(--text-dim); }
+        .learn-footer-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--border); }
+        .ghost-btn { background: transparent; border: 1px solid var(--border); color: var(--text); padding: 9px 18px; border-radius: 7px; font-weight: 600; font-size: 0.88rem; cursor: pointer; transition: border-color 0.15s, color 0.15s; }
         .ghost-btn:hover { border-color: var(--blue); color: var(--bright); }
-        .primary-btn {
-            background: var(--blue);
-            border: none;
-            color: #0e1018;
-            padding: 10px 20px;
-            border-radius: 7px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: opacity 0.15s;
-        }
+        .primary-btn { background: var(--blue); border: none; color: #0e1018; padding: 10px 20px; border-radius: 7px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: opacity 0.15s; }
         .primary-btn:hover { opacity: 0.88; }
-
-        .site-footer {
-            border-top: 1px solid var(--border);
-            padding: 24px 20px;
-            text-align: center;
-            font-size: 0.82rem;
-            color: var(--text-dim);
-        }
-
+        .site-footer { border-top: 1px solid var(--border); padding: 24px 20px; text-align: center; font-size: 0.82rem; color: var(--text-dim); }
         @media (max-width: 820px) {
             .learn-layout { grid-template-columns: 1fr; }
-            .topic-nav {
-                position: static;
-                flex-direction: row;
-                overflow-x: auto;
-                padding: 8px;
-            }
+            .topic-nav { position: static; flex-direction: row; overflow-x: auto; padding: 8px; }
             .topic-nav .nav-label { display: none; }
             .topic-btn { white-space: nowrap; }
             .topic-content { padding: 22px; }
@@ -272,7 +86,6 @@
     </style>
 </head>
 <body>
-
     <header class="site-header">
         <div class="header-inner">
             <div class="brand">
@@ -289,7 +102,7 @@
     <main class="wrap" id="page-belajar">
         <div class="page-intro">
             <h1>Belajar Dasar Python</h1>
-            <p>Pilih topik di samping untuk membaca materi. Setiap topik dilengkapi penjelasan sederhana dan contoh kode yang bisa langsung kamu pahami.</p>
+            <p>Pilih topik di samping untuk membaca materi. Setiap topik dilengkapi penjelasan, kegunaan fungsi, dan penempatan kodenya.</p>
         </div>
 
         <div class="learn-layout">
@@ -307,7 +120,6 @@
 
             <div class="topic-content">
                 <div id="topic-container"></div>
-
                 <div class="learn-footer-nav">
                     <button class="ghost-btn" id="prev-topic" onclick="stepTopic(-1)">Topik Sebelumnya</button>
                     <button class="primary-btn" id="next-topic" onclick="stepTopic(1)">Topik Berikutnya</button>
@@ -327,20 +139,36 @@
                 content: `
                     <p>Python adalah bahasa pemrograman tingkat tinggi yang sintaksnya sederhana dan mudah dibaca. Karena itu, Python sering dipilih sebagai bahasa pertama untuk belajar pemrograman.</p>
                     <h3>Program pertama: Hello World</h3>
-                    <p>Untuk menampilkan teks ke layar, gunakan fungsi <code class="inline">print()</code>.</p>
+                    <div class="meta-box">
+                        <h4>Fungsi</h4>
+                        <p><code class="inline">print()</code> digunakan untuk menampilkan teks atau hasil ke layar (output).</p>
+                        <h4>Penempatan</h4>
+                        <p>Ditulis langsung di baris paling awal file, tidak perlu ada deklarasi tambahan.</p>
+                    </div>
                     <div class="code-block"><pre><span class="f">print</span>(<span class="s">"Halo, Dunia!"</span>)
 <span class="c"># Output: Halo, Dunia!</span></pre></div>
                     <h3>Komentar</h3>
-                    <p>Komentar adalah catatan di dalam kode yang tidak dijalankan oleh Python. Komentar satu baris diawali tanda pagar <code class="inline">#</code>.</p>
+                    <div class="meta-box">
+                        <h4>Fungsi</h4>
+                        <p>Komentar adalah catatan untuk programmer dan <strong>tidak dijalankan</strong> oleh Python. Berguna untuk menjelaskan maksud kode.</p>
+                        <h4>Penempatan</h4>
+                        <p>Ditulis di baris baru atau di akhir baris kode, diawali tanda <code class="inline">#</code>.</p>
+                    </div>
                     <div class="code-block"><pre><span class="c"># Ini komentar, tidak akan dieksekusi</span>
 <span class="f">print</span>(<span class="s">"Python itu mudah"</span>)  <span class="c"># komentar di samping kode</span></pre></div>
-                    <div class="note"><strong>Tips:</strong> Biasakan mengetik ulang contoh kode, jangan hanya copy-paste. Dengan mengetik sendiri, kamu lebih cepat hafal polanya.</div>
+                    <div class="note"><strong>Tips:</strong> Biasakan mengetik ulang contoh kode, jangan hanya copy-paste.</div>
                 `
             },
             {
                 title: "2. Variabel & Tipe Data",
                 content: `
-                    <p>Variabel adalah wadah untuk menyimpan data. Di Python, kamu tidak perlu menulis tipe data secara manual, karena Python mengenalinya otomatis.</p>
+                    <p>Variabel adalah wadah untuk menyimpan data. Di Python, tipe data dikenali otomatis tanpa perlu deklarasi manual.</p>
+                    <div class="meta-box">
+                        <h4>Fungsi Variabel</h4>
+                        <p>Menyimpan nilai agar bisa dipakai kembali di seluruh program.</p>
+                        <h4>Penempatan</h4>
+                        <p>Ditulis di bagian awal program, sebelum nilai variabel digunakan.</p>
+                    </div>
                     <div class="code-block"><pre>nama  = <span class="s">"Budi"</span>    <span class="c"># string (teks)</span>
 umur  = <span class="n">20</span>          <span class="c"># integer (bilangan bulat)</span>
 tinggi = <span class="n">172.5</span>     <span class="c"># float (bilangan desimal)</span>
@@ -352,12 +180,15 @@ aktif = <span class="k">True</span>        <span class="c"># boolean (True / Fal
                         <li><strong>Float</strong> untuk bilangan desimal, contoh <code class="inline">3.14</code>.</li>
                         <li><strong>Boolean</strong> hanya berisi <code class="inline">True</code> atau <code class="inline">False</code>.</li>
                     </ul>
-                    <h3>Menggabungkan teks dan variabel</h3>
-                    <p>Gunakan f-string dengan awalan <code class="inline">f</code> untuk menyisipkan nilai variabel ke dalam teks.</p>
+                    <div class="meta-box">
+                        <h4>Fungsi f-string</h4>
+                        <p>Digunakan untuk menyisipkan nilai variabel ke dalam teks dengan cara yang lebih mudah dibaca.</p>
+                        <h4>Penempatan</h4>
+                        <p>Ditulis saat kamu ingin mencetak teks yang berisi variabel, diawali huruf <code class="inline">f</code> sebelum tanda kutip.</p>
+                    </div>
                     <div class="code-block"><pre>nama = <span class="s">"Ani"</span>
 umur = <span class="n">19</span>
-<span class="f">print</span>(<span class="s">f"Halo, nama saya </span><span class="n">{nama}</span><span class="s"> dan umur saya </span><span class="n">{umur}</span><span class="s">"</span>)
-<span class="c"># Output: Halo, nama saya Ani dan umur saya 19</span></pre></div>
+<span class="f">print</span>(<span class="s">f"Halo, nama saya </span><span class="n">{nama}</span><span class="s"> dan umur saya </span><span class="n">{umur}</span><span class="s">"</span>)</pre></div>
                 `
             },
             {
@@ -365,9 +196,14 @@ umur = <span class="n">19</span>
                 content: `
                     <p>Operator dipakai untuk melakukan perhitungan atau perbandingan pada nilai dan variabel.</p>
                     <h3>Operator aritmatika</h3>
+                    <div class="meta-box">
+                        <h4>Fungsi</h4>
+                        <p>Menghitung hasil operasi matematika antara dua atau lebih nilai.</p>
+                        <h4>Penempatan</h4>
+                        <p>Ditulis di antara dua operand, contoh <code class="inline">a + b</code>.</p>
+                    </div>
                     <div class="code-block"><pre>a = <span class="n">10</span>
 b = <span class="n">3</span>
-
 <span class="f">print</span>(a + b)   <span class="c"># 13  penjumlahan</span>
 <span class="f">print</span>(a - b)   <span class="c"># 7   pengurangan</span>
 <span class="f">print</span>(a * b)   <span class="c"># 30  perkalian</span>
@@ -385,6 +221,12 @@ b = <span class="n">3</span>
                 title: "4. Seleksi Kondisi",
                 content: `
                     <p>Seleksi kondisi dipakai untuk menjalankan blok kode tertentu jika suatu kondisi terpenuhi. Keyword yang dipakai adalah <code class="inline">if</code>, <code class="inline">elif</code>, dan <code class="inline">else</code>.</p>
+                    <div class="meta-box">
+                        <h4>Fungsi</h4>
+                        <p>Memilih jalur eksekusi program berdasarkan kondisi bernilai benar atau salah.</p>
+                        <h4>Penempatan</h4>
+                        <p>Ditulis di bagian program yang perlu percabangan. Blok isi <code class="inline">if</code> harus diindentasi (menjorok ke dalam) 4 spasi.</p>
+                    </div>
                     <div class="code-block"><pre>nilai = <span class="n">80</span>
 
 <span class="k">if</span> nilai &gt;= <span class="n">85</span>:
@@ -395,8 +237,6 @@ b = <span class="n">3</span>
     <span class="f">print</span>(<span class="s">"Nilai C"</span>)
 
 <span class="c"># Output: Nilai B</span></pre></div>
-                    <h3>Indentasi itu penting</h3>
-                    <p>Di Python, isi blok <code class="inline">if</code> ditandai dengan indentasi (menjorok ke dalam). Gunakan 4 spasi secara konsisten.</p>
                     <h3>Operator perbandingan</h3>
                     <ul>
                         <li><code class="inline">==</code> sama dengan</li>
@@ -404,6 +244,7 @@ b = <span class="n">3</span>
                         <li><code class="inline">&gt;</code> lebih besar, <code class="inline">&lt;</code> lebih kecil</li>
                         <li><code class="inline">&gt;=</code> lebih besar atau sama dengan</li>
                     </ul>
+                    <div class="note"><strong>Indentasi itu penting:</strong> isi blok <code class="inline">if</code> ditandai dengan menjorok ke dalam 4 spasi secara konsisten.</div>
                 `
             },
             {
@@ -411,13 +252,23 @@ b = <span class="n">3</span>
                 content: `
                     <p>Perulangan dipakai untuk menjalankan kode berkali-kali tanpa menulisnya berulang.</p>
                     <h3>Perulangan for</h3>
-                    <p>Biasanya dipakai bersama fungsi <code class="inline">range()</code> untuk mengulang sejumlah tertentu.</p>
+                    <div class="meta-box">
+                        <h4>Fungsi</h4>
+                        <p>Mengulang blok kode sejumlah kali yang ditentukan, biasanya bersama <code class="inline">range()</code>.</p>
+                        <h4>Penempatan</h4>
+                        <p>Ditulis saat kamu tahu berapa kali perulangan harus dilakukan. Blok isi loop harus diindentasi.</p>
+                    </div>
                     <div class="code-block"><pre><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="n">3</span>):
     <span class="f">print</span>(<span class="s">"Halo"</span>)
 
 <span class="c"># Output: Halo (3 kali)</span></pre></div>
                     <h3>Perulangan while</h3>
-                    <p>Perulangan while berjalan selama kondisinya masih bernilai benar.</p>
+                    <div class="meta-box">
+                        <h4>Fungsi</h4>
+                        <p>Mengulang blok kode selama kondisinya masih bernilai benar (<code class="inline">True</code>).</p>
+                        <h4>Penempatan</h4>
+                        <p>Ditulis saat perulangan bergantung pada kondisi yang berubah-ubah, bukan jumlah yang sudah pasti.</p>
+                    </div>
                     <div class="code-block"><pre>hitung = <span class="n">1</span>
 
 <span class="k">while</span> hitung &lt;= <span class="n">3</span>:
@@ -430,16 +281,23 @@ b = <span class="n">3</span>
                 title: "6. Fungsi",
                 content: `
                     <p>Fungsi adalah blok kode yang bisa dipakai berulang kali. Fungsi dibuat dengan keyword <code class="inline">def</code>.</p>
+                    <div class="meta-box">
+                        <h4>Fungsi def</h4>
+                        <p>Membuat blok kode yang dapat dipanggil berulang kali tanpa menulis ulang.</p>
+                        <h4>Penempatan</h4>
+                        <p>Ditulis di bagian atas program, sebelum fungsi dipanggil.</p>
+                    </div>
                     <div class="code-block"><pre><span class="k">def</span> <span class="f">sapa</span>(nama):
     <span class="k">return</span> <span class="s">f"Halo, </span><span class="n">{nama}</span><span class="s">!"</span>
 
 pesan = <span class="f">sapa</span>(<span class="s">"Ani"</span>)
-<span class="f">print</span>(pesan)
-<span class="c"># Output: Halo, Ani!</span></pre></div>
-                    <h3>Parameter dan argumen</h3>
-                    <p>Parameter adalah variabel di dalam fungsi. Argumen adalah nilai yang dikirim saat fungsi dipanggil.</p>
-                    <h3>Fungsi dengan nilai balik</h3>
-                    <p>Keyword <code class="inline">return</code> mengembalikan hasil dari fungsi agar bisa dipakai lagi di bagian lain program.</p>
+<span class="f">print</span>(pesan)</pre></div>
+                    <div class="meta-box">
+                        <h4>Fungsi return</h4>
+                        <p>Mengembalikan nilai dari fungsi agar bisa dipakai di bagian lain program.</p>
+                        <h4>Penempatan</h4>
+                        <p>Ditulis di akhir blok fungsi, diikuti nilai yang ingin dikembalikan.</p>
+                    </div>
                     <div class="code-block"><pre><span class="k">def</span> <span class="f">tambah</span>(a, b):
     <span class="k">return</span> a + b
 
@@ -451,18 +309,26 @@ pesan = <span class="f">sapa</span>(<span class="s">"Ani"</span>)
                 content: `
                     <p>List dan dictionary adalah tipe data untuk menyimpan banyak nilai sekaligus.</p>
                     <h3>List</h3>
-                    <p>List ditulis dengan kurung siku <code class="inline">[ ]</code> dan isinya bisa diubah.</p>
+                    <div class="meta-box">
+                        <h4>Fungsi List</h4>
+                        <p>Menyimpan banyak item dalam satu variabel, urutan dipelihara, dan isinya bisa diubah.</p>
+                        <h4>Penempatan</h4>
+                        <p>Ditulis dengan kurung siku <code class="inline">[ ]</code>. Diakses dengan indeks yang dimulai dari <code class="inline">0</code>.</p>
+                    </div>
                     <div class="code-block"><pre>buah = [<span class="s">"apel"</span>, <span class="s">"jeruk"</span>, <span class="s">"mangga"</span>]
-
-<span class="f">print</span>(buah[<span class="n">0</span>])    <span class="c"># apel (indeks dimulai dari 0)</span>
+<span class="f">print</span>(buah[<span class="n">0</span>])    <span class="c"># apel</span>
 buah.<span class="f">append</span>(<span class="s">"pisang"</span>)  <span class="c"># menambah item</span></pre></div>
                     <h3>Dictionary</h3>
-                    <p>Dictionary menyimpan data dalam pasangan key dan value, ditulis dengan kurung kurawal <code class="inline">{ }</code>.</p>
+                    <div class="meta-box">
+                        <h4>Fungsi Dictionary</h4>
+                        <p>Menyimpan data dalam pasangan key dan value agar data lebih terstruktur dan mudah dicari.</p>
+                        <h4>Penempatan</h4>
+                        <p>Ditulis dengan kurung kurawal <code class="inline">{ }</code>. Setiap pasangan ditulis sebagai <code class="inline">"key": value</code>.</p>
+                    </div>
                     <div class="code-block"><pre>siswa = {
     <span class="s">"nama"</span>: <span class="s">"Budi"</span>,
     <span class="s">"umur"</span>: <span class="n">20</span>
 }
-
 <span class="f">print</span>(siswa[<span class="s">"nama"</span>])   <span class="c"># Budi</span></pre></div>
                 `
             },
@@ -470,6 +336,12 @@ buah.<span class="f">append</span>(<span class="s">"pisang"</span>)  <span class
                 title: "8. OOP Dasar",
                 content: `
                     <p>OOP (Object Oriented Programming) adalah cara menyusun program menggunakan class dan object. Class adalah cetak biru, object adalah hasil nyatanya.</p>
+                    <div class="meta-box">
+                        <h4>Fungsi Class</h4>
+                        <p>Berfungsi sebagai cetak biru atau template untuk membuat object.</p>
+                        <h4>Penempatan</h4>
+                        <p>Ditulis di bagian atas program dengan keyword <code class="inline">class</code>, diikuti nama class.</p>
+                    </div>
                     <div class="code-block"><pre><span class="k">class</span> <span class="f">Mobil</span>:
     <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, merk, warna):
         <span class="k">self</span>.merk = merk
