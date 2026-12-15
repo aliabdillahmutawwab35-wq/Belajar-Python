@@ -87,8 +87,11 @@
         .topic-panel strong { color: var(--bright); }
         .topic-panel code.inline { font-family: var(--mono); background: var(--panel-2); border: 1px solid var(--border); padding: 2px 8px; border-radius: 6px; font-size: 0.9em; color: var(--yellow); }
 
-        .code-block { background: #05070c; border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin: 18px 0 24px; overflow-x: auto; box-shadow: inset 0 2px 6px rgba(0,0,0,0.5); }
+        .code-block { background: #05070c; border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin: 18px 0 24px; overflow-x: auto; box-shadow: inset 0 2px 6px rgba(0,0,0,0.5); position: relative; }
         [data-theme="light"] .code-block { background: #0f172a; }
+        .code-actions { position: absolute; top: 8px; right: 8px; display: flex; gap: 6px; }
+        .code-action-btn { background: var(--panel-2); border: 1px solid var(--border); color: var(--text-dim); padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+        .code-action-btn:hover { color: var(--bright); border-color: var(--blue); background: var(--border); }
         .code-block pre { font-family: var(--mono); font-size: 0.92rem; line-height: 1.7; color: #e2e8f0; white-space: pre; }
         .code-block .c { color: #64748b; font-style: italic; }
         .code-block .k { color: #f43f5e; font-weight: 600; }
@@ -98,6 +101,18 @@
 
         .note { background: rgba(56, 189, 248, 0.1); border-left: 4px solid var(--blue); border-radius: 0 10px 10px 0; padding: 16px 20px; margin: 20px 0; font-size: 0.98rem; }
         .note strong { color: var(--blue); }
+
+        .playground { background: var(--panel-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-top: 36px; }
+        .playground-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+        .playground-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+        .playground-body { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        @media (max-width: 720px) { .playground-body { grid-template-columns: 1fr; } }
+        .playground-label { display: block; font-size: 0.75rem; font-weight: 800; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+        .playground-textarea { width: 100%; min-height: 180px; background: #05070c; color: #e2e8f0; border: 1px solid var(--border); border-radius: 8px; padding: 14px; font-family: var(--mono); font-size: 0.92rem; line-height: 1.6; resize: vertical; }
+        [data-theme="light"] .playground-textarea { background: #0f172a; }
+        .playground-textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15); }
+        .playground-output { width: 100%; min-height: 180px; background: #05070c; color: #e2e8f0; border: 1px solid var(--border); border-radius: 8px; padding: 14px; font-family: var(--mono); font-size: 0.92rem; line-height: 1.6; overflow-x: auto; margin: 0; white-space: pre-wrap; word-wrap: break-word; }
+        [data-theme="light"] .playground-output { background: #0f172a; }
 
         .meta-box { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin: 18px 0; }
         .meta-box h4 { font-size: 0.85rem; color: var(--blue); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
@@ -163,6 +178,29 @@
                     <button class="ghost-btn" id="prev-topic" onclick="stepTopic(-1)">Topik Sebelumnya</button>
                     <button class="primary-btn" id="next-topic" onclick="stepTopic(1)">Topik Berikutnya</button>
                 </div>
+
+                <div class="playground" id="playground">
+                    <div class="playground-header">
+                        <div>
+                            <h3 style="margin:0;color:var(--bright);font-size:1.1rem;">Live Python Playground</h3>
+                            <p style="margin:4px 0 0;color:var(--text-dim);font-size:0.9rem;">Tulis atau tempel kode Python di sini, lalu klik Jalankan untuk melihat hasilnya langsung.</p>
+                        </div>
+                        <div class="playground-actions">
+                            <button class="ghost-btn" onclick="clearPlayground()" style="padding:8px 14px;font-size:0.85rem;">Bersihkan</button>
+                            <button class="primary-btn" onclick="runPython()" style="padding:8px 16px;font-size:0.85rem;">Jalankan Kode</button>
+                        </div>
+                    </div>
+                    <div class="playground-body">
+                        <div class="playground-editor">
+                            <label class="playground-label" for="py-editor">Kode Python</label>
+                            <textarea id="py-editor" class="playground-textarea" spellcheck="false">print("Halo, Dunia!")</textarea>
+                        </div>
+                        <div class="playground-output-wrap">
+                            <label class="playground-label">Output</label>
+                            <pre id="py-output" class="playground-output">Klik "Jalankan Kode" untuk melihat output.</pre>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </main>
@@ -171,7 +209,39 @@
         Akademi Python &bull; Materi mengacu pada ebook Dasar Pemrograman Python oleh Noval Agung Prayogo
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/skulpt/dist/skulpt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/skulpt/dist/skulpt-stdlib.js"></script>
     <script>
+        // Skulpt
+        function outf(text) {
+            const out = document.getElementById("py-output");
+            out.innerText += text;
+        }
+        function builtinRead(x) {
+            if (Sk.builtinFiles === undefined || Sk.builtinFiles["files"][x] === undefined)
+                throw "File not found: '" + x + "'";
+            return Sk.builtinFiles["files"][x];
+        }
+        function runPython() {
+            const prog = document.getElementById("py-editor").value;
+            const out = document.getElementById("py-output");
+            out.innerText = "";
+            Sk.pre = "py-output";
+            Sk.configure({ output: outf, read: builtinRead });
+            (Sk.TurtleGraphics || (Sk.TurtleGraphics = {})).target = 'py-output';
+            const myPromise = Sk.misceval.asyncToPromise(function() {
+                return Sk.importMainWithBody("<stdin>", false, prog, true);
+            });
+            myPromise.then(function(mod) {
+            }, function(err) {
+                out.innerText = err.toString();
+            });
+        }
+        function clearPlayground() {
+            document.getElementById("py-editor").value = "";
+            document.getElementById("py-output").innerText = "";
+        }
+
         // Theme management
         function setTheme(theme) {
             document.documentElement.setAttribute('data-theme', theme);
@@ -193,9 +263,30 @@
 
         const topics = [
             {
-                title: "1. Pengenalan Python",
+                title: "1. Pengenalan & Instalasi Python",
                 content: `
                     <p>Python adalah bahasa pemrograman tingkat tinggi yang sangat populer karena sintaksnya yang bersih, mudah dibaca, dan mirip seperti bahasa Inggris sehari-hari. Python dirancang agar pemula dapat langsung fokus pada pemecahan masalah tanpa terbebani aturan penulisan yang rumit.</p>
+                    
+                    <h3>Ciri Khas & Keunggulan Python</h3>
+                    <ul>
+                        <li><strong>Sintaks Bersih & Mudah Dibaca:</strong> Kode Python sangat mirip bahasa Inggris, membuatnya sangat ramah bagi pemula.</li>
+                        <li><strong>Berbasis Indentasi:</strong> Python menggunakan spasi/indentasi untuk menentukan blok kode, bukan kurung kurawal <code class="inline">{ }</code> seperti bahasa lain.</li>
+                        <li><strong>Interpretatif:</strong> Kode dijalankan baris per baris oleh interpreter, sehingga proses uji coba menjadi sangat cepat.</li>
+                        <li><strong>Multi-paradigma:</strong> Mendukung pemrograman prosedural, fungsional, maupun Berorientasi Objek (OOP).</li>
+                        <li><strong>Pustaka (Library) Sangat Luas:</strong> Memiliki modul bawaan dan pihak ketiga yang melimpah untuk berbagai keperluan (AI, web, data science, otomatisasi).</li>
+                    </ul>
+
+                    <h3>Cara Instalasi Python di Laptop</h3>
+                    <p>Agar Python dapat dijalankan di komputer atau laptopmu, ikuti langkah-langkah instalasi berikut:</p>
+                    <ol style="margin: 0 0 18px 22px;">
+                        <li><strong>Unduh Penginstal Resmi:</strong> Kunjungi situs resmi di <a href="https://www.python.org/downloads/" target="_blank" style="color: var(--blue);">python.org/downloads</a> dan unduh versi terbaru untuk sistem operasi Windows, macOS, atau Linux.</li>
+                        <li><strong>Jalankan Berkas Unduhan:</strong> Buka berkas instalasi yang telah diunduh. <strong>PENTING:</strong> Pastikan kamu mencentang opsi <code class="inline">Add python.exe to PATH</code> di bagian bawah jendela instalasi sebelum mengeklik <em>Install Now</em>.</li>
+                        <li><strong>Selesaikan Instalasi:</strong> Tunggu hingga proses selesai, lalu klik <em>Close</em>.</li>
+                        <li><strong>Verifikasi Instalasi:</strong> Buka Command Prompt (CMD) di Windows atau Terminal di macOS/Linux, lalu ketik perintah berikut untuk memastikan Python terpasang dengan benar:</li>
+                    </ol>
+                    <div class="code-block"><pre>python --version</pre></div>
+                    <p>Jika muncul versi Python (misalnya <code class="inline">Python 3.x.x</code>), artinya Python sudah siap digunakan di laptopmu!</p>
+
                     <h3>Program Pertama: Hello World</h3>
                     <div class="meta-box">
                         <h4>Kegunaan / Fungsi</h4>
@@ -437,6 +528,36 @@ mobilku = <span class="f">Mobil</span>(<span class="s">"Honda"</span>, <span cla
                     ${t.content}
                 </section>
             `).join('');
+            
+            // Add copy & try buttons
+            document.querySelectorAll('.code-block').forEach(block => {
+                const actions = document.createElement('div');
+                actions.className = 'code-actions';
+                
+                const copyBtn = document.createElement('button');
+                copyBtn.className = 'code-action-btn';
+                copyBtn.innerText = 'Copy';
+                copyBtn.onclick = () => {
+                    const code = block.querySelector('pre').innerText;
+                    navigator.clipboard.writeText(code);
+                    copyBtn.innerText = 'Copied!';
+                    setTimeout(() => copyBtn.innerText = 'Copy', 2000);
+                };
+
+                const tryBtn = document.createElement('button');
+                tryBtn.className = 'code-action-btn';
+                tryBtn.innerText = 'Coba Live';
+                tryBtn.onclick = () => {
+                    const code = block.querySelector('pre').innerText;
+                    document.getElementById('py-editor').value = code;
+                    document.getElementById('playground').scrollIntoView({ behavior: 'smooth' });
+                };
+
+                actions.appendChild(copyBtn);
+                actions.appendChild(tryBtn);
+                block.appendChild(actions);
+            });
+
             showTopic(0);
         }
 
@@ -448,16 +569,28 @@ mobilku = <span class="f">Mobil</span>(<span class="s">"Honda"</span>, <span cla
             document.querySelectorAll('.topic-btn').forEach(b => {
                 b.classList.toggle('active', Number(b.dataset.topic) === index);
             });
+            const isLast = index === topics.length - 1;
             document.getElementById('prev-topic').disabled = index === 0;
-            document.getElementById('next-topic').disabled = index === topics.length - 1;
+            document.getElementById('next-topic').disabled = false;
+            document.getElementById('next-topic').innerText = isLast ? 'Selesai' : 'Topik Berikutnya';
+            document.getElementById('next-topic').onclick = isLast ? finishTopics : () => stepTopic(1);
             document.getElementById('prev-topic').style.opacity = index === 0 ? '0.4' : '1';
-            document.getElementById('next-topic').style.opacity = index === topics.length - 1 ? '0.4' : '1';
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function stepTopic(direction) {
             const next = currentTopic + direction;
-            if (next >= 0 && next < topics.length) showTopic(next);
+            if (next >= 0 && next < topics.length) {
+                showTopic(next);
+            }
+            if (next === topics.length - 1) {
+                // Already at the last one, maybe check if we want to add some logic here
+            }
+        }
+        
+        // Add a "Selesai" check for the last topic
+        function finishTopics() {
+            alert("Selamat! Kamu telah menyelesaikan seluruh materi dasar Python. Sekarang saatnya menguji kemampuanmu di halaman Ujian.");
         }
 
         initLearn();

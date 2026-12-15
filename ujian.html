@@ -90,6 +90,8 @@
         [data-theme="dark"] .q-feedback.correct { color: #4ade80; background: rgba(74, 222, 128, 0.1); border-color: rgba(74, 222, 128, 0.3); }
         [data-theme="dark"] .q-feedback.wrong { color: #f87171; background: rgba(248, 113, 113, 0.1); border-color: rgba(248, 113, 113, 0.3); }
         .q-feedback .explain { display: block; color: inherit; font-weight: 500; margin-top: 6px; opacity: 0.9; font-size: 0.9rem; }
+        .q-hint { margin-top: 10px; font-size: 0.9rem; color: var(--text-dim); min-height: 14px; }
+        .q-hint.clue { color: var(--yellow); font-style: italic; }
         .question.solved { border-color: var(--green); }
         .exam-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px; align-items: center; padding-top: 24px; border-top: 1px solid var(--border); }
         .result-banner { display: none; margin-top: 24px; background: var(--panel-2); border: 2px solid var(--green); border-radius: var(--radius); padding: 24px 28px; font-weight: 600; color: var(--bright); box-shadow: var(--shadow); }
@@ -274,6 +276,7 @@
 
         let currentExamIdx = null;
         let solved = new Set();
+        let wrongAttempts = {};
         let bestScores = JSON.parse(localStorage.getItem('py_scores') || '{}');
 
         function initExamLanding() {
@@ -295,6 +298,7 @@
             currentExamIdx = index;
             const data = examTopics[index];
             solved = new Set();
+            wrongAttempts = {};
             document.getElementById('exam-landing').classList.add('hidden');
             document.getElementById('exam-view').classList.remove('hidden');
             document.getElementById('ev-title').innerText = data.title;
@@ -314,6 +318,7 @@
                         <button class="check-btn" id="btn-${i}" onclick="checkAnswer(${i})">Periksa</button>
                     </div>
                     <div class="q-feedback" id="fb-${i}"></div>
+                    <div class="q-hint" id="hint-${i}"></div>
                 </article>
             `).join('');
             data.questions.forEach((_, i) => {
@@ -334,6 +339,7 @@
             const fb = document.getElementById('fb-' + index);
             const btn = document.getElementById('btn-' + index);
             const card = document.getElementById('q-' + index);
+            const hintEl = document.getElementById('hint-' + index);
             const val = normalize(input.value);
             if (!val) return;
             const ok = q.answers.some(a => normalize(a) === val);
@@ -341,16 +347,31 @@
                 fb.className = 'q-feedback correct';
                 fb.innerHTML = 'Benar! <span class="explain">' + q.explain + '</span>';
                 fb.style.display = 'block';
+                hintEl.innerText = '';
                 input.disabled = true;
                 btn.disabled = true;
                 card.classList.add('solved');
                 solved.add(index);
+                wrongAttempts[index] = 0;
             } else {
-                fb.className = 'q-feedback wrong';
-                fb.innerText = 'Jawaban kurang tepat. Coba periksa kembali jawabanmu.';
-                fb.style.display = 'block';
-                input.focus();
-                input.select();
+                wrongAttempts[index] = (wrongAttempts[index] || 0) + 1;
+                const remaining = 3 - wrongAttempts[index];
+                if (wrongAttempts[index] < 3 && remaining > 0) {
+                    fb.className = 'q-feedback wrong';
+                    fb.innerText = 'Jawaban kurang tepat. Coba periksa kembali jawabanmu.';
+                    fb.style.display = 'block';
+                    hintEl.innerText = `Coba lagi! Kesempatan mencoba clue tersisa ${remaining}x.`;
+                    hintEl.className = 'q-hint clue';
+                    input.focus();
+                    input.select();
+                } else {
+                    fb.className = 'q-feedback wrong';
+                    fb.innerText = 'Jawaban kurang tepat. <strong>Clue/Bantuan:</strong> ' + q.explain;
+                    fb.style.display = 'block';
+                    hintEl.innerText = '';
+                    input.focus();
+                    input.select();
+                }
             }
             document.getElementById('score-now').innerText = solved.size;
         }
