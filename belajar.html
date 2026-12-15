@@ -122,7 +122,13 @@
         .playground-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
         .playground-actions { display: flex; gap: 10px; flex-wrap: wrap; }
         .playground-body { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-        @media (max-width: 720px) { .playground-body { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) {
+            body { font-size: 1.1rem; }
+            .page-intro h1 { font-size: clamp(2.1rem, 5vw, 2.8rem); }
+            .page-intro p { font-size: 1.15rem; }
+            .learn-layout { grid-template-columns: 1fr; }
+            .playground-body { grid-template-columns: 1fr; }
+        }
         .playground-label { display: block; font-size: 0.75rem; font-weight: 800; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
         .playground-textarea { width: 100%; min-height: 180px; background: #05070c; color: #e2e8f0; border: 1px solid var(--border); border-radius: 8px; padding: 14px; font-family: var(--mono); font-size: 0.92rem; line-height: 1.6; resize: vertical; }
         [data-theme="light"] .playground-textarea { background: #0f172a; }
