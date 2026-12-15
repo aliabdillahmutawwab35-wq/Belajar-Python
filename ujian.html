@@ -286,7 +286,7 @@
                 const scoreText = (score !== undefined) ? ('Skor terbaik: <span class="et-score">' + score + '/' + t.questions.length + '</span>') : 'Belum dikerjakan';
                 return `
                     <button class="exam-topic-card" onclick="startExam(${i})">
-                        <span class="et-num">TOPIK ${i + 1}</span>
+                        <span class="et-num">Sub Bab ${i + 1}</span>
                         <h3>${t.title}</h3>
                         <div class="et-meta">${t.questions.length} Soal &bull; ${scoreText}</div>
                     </button>
