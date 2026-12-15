@@ -150,9 +150,31 @@
             .topic-btn { white-space: nowrap; padding: 10px 16px; }
             .topic-content { padding: 24px; }
         }
+
+        /* Hero Section / Landing */
+        .hero-section { position: relative; width: 100%; min-height: 100vh; background-color: #1e293b; overflow: hidden; }
+        .hero-container { position: relative; width: 100%; height: 100vh; }
+        .hero-img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.5); }
+        .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #ffffff; padding: 20px; }
+        .hero-overlay h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 800; margin-bottom: 12px; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+        .hero-overlay p { font-size: clamp(1.1rem, 2vw, 1.5rem); margin-bottom: 32px; color: #cbd5e1; text-shadow: 0 2px 8px rgba(0,0,0,0.5); max-width: 600px; }
+        .btn-mulai { padding: 16px 36px; background: var(--blue); color: #ffffff; text-decoration: none; font-weight: 700; border-radius: var(--radius); transition: all 0.3s; font-size: 1.1rem; box-shadow: 0 4px 20px rgba(0,0,0,0.4); text-transform: uppercase; letter-spacing: 0.05em; }
+        .btn-mulai:hover { background: var(--blue-hover); transform: translateY(-3px); box-shadow: 0 6px 25px rgba(56, 189, 248, 0.4); }
     </style>
 </head>
 <body>
+    <!-- Halaman Awal / Hero Section -->
+    <section class="hero-section">
+        <div class="hero-container">
+            <img src="Logo Python di Tengah Kode_Editor.png" alt="Logo Python" class="hero-img">
+            <div class="hero-overlay">
+                <h1>Akademi Python</h1>
+                <p>Belajar Dasar Python untuk Pemula</p>
+                <a href="index.html#page-belajar" class="btn-mulai">Mulai Belajar</a>
+            </div>
+        </div>
+    </section>
+
     <header class="site-header">
         <div class="header-inner">
             <a href="index.html" class="brand">
