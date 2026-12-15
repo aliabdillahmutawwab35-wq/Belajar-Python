@@ -51,11 +51,7 @@
         button { font-family: inherit; }
 
         .site-header { position: sticky; top: 0; z-index: 50; background: var(--panel); border-bottom: 1px solid var(--border); box-shadow: var(--shadow); backdrop-filter: blur(10px); background: rgba(45, 55, 72, 0.95); }
-        .header-inner { max-width: 1140px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; }
-        .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.25rem; color: var(--bright); text-decoration: none; }
-        .brand .logo { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, var(--blue), var(--green)); display: grid; place-items: center; font-family: var(--mono); font-weight: 700; color: var(--bright); font-size: 0.95rem; box-shadow: 0 4px 12px rgba(var(--blue-rgb), 0.25); }
-
-        
+        .header-inner { max-width: 1140px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
         .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.25rem; color: var(--bright); text-decoration: none; }
         .brand .logo { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, var(--blue), var(--green)); display: grid; place-items: center; font-family: var(--mono); font-weight: 700; color: var(--bright); font-size: 0.95rem; box-shadow: 0 4px 12px rgba(var(--blue-rgb), 0.25); }
 
@@ -122,12 +118,54 @@
         .playground-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
         .playground-actions { display: flex; gap: 10px; flex-wrap: wrap; }
         .playground-body { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-        @media (max-width: 768px) {
-            body { font-size: 1.1rem; }
-            .page-intro h1 { font-size: clamp(2.1rem, 5vw, 2.8rem); }
-            .page-intro p { font-size: 1.15rem; }
-            .learn-layout { grid-template-columns: 1fr; }
-            .playground-body { grid-template-columns: 1fr; }
+        .learn-layout > *, .playground-body > *, .topic-content { min-width: 0; }
+        .dropdown-selected span:first-child { min-width: 0; overflow-wrap: anywhere; }
+        .topic-content { overflow-wrap: break-word; }
+        .code-block { max-width: 100%; }
+
+        /* Responsive */
+        @media (max-width: 860px) {
+            .wrap { padding: 24px 14px 56px; }
+            .header-inner { padding: 12px 14px; gap: 10px; }
+            .header-controls { gap: 8px; }
+            .brand { font-size: 1.05rem; gap: 10px; }
+            .brand .logo { width: 32px; height: 32px; font-size: 0.8rem; }
+            .main-nav { padding: 4px; gap: 4px; }
+            .nav-btn { font-size: 0.82rem; padding: 8px 12px; }
+            .theme-toggle-btn { width: 38px; height: 38px; font-size: 1rem; }
+            .learn-layout { grid-template-columns: 1fr; gap: 20px; }
+            .topic-nav { position: static; }
+            .page-intro { margin-bottom: 22px; }
+            .page-intro h1 { font-size: clamp(1.9rem, 7vw, 2.5rem); }
+            .page-intro p { font-size: 1.08rem; }
+            .topic-content { padding: 20px 14px; min-height: auto; }
+            .topic-panel h2 { font-size: 1.4rem; }
+            .topic-panel h3 { font-size: 1.08rem; }
+            .topic-panel p, .topic-panel li { font-size: 1.06rem; }
+            .dropdown-selected { padding: 13px 14px; font-size: 0.95rem; gap: 8px; }
+            .dropdown-menu { max-height: 320px; }
+            .topic-btn { font-size: 0.95rem; padding: 10px; gap: 8px; }
+            .code-block { padding: 14px 12px; margin: 14px 0 18px; }
+            .code-block pre { font-size: 0.8rem; padding-top: 22px; }
+            .code-actions { top: 6px; right: 6px; }
+            .code-action-btn { font-size: 0.7rem; padding: 3px 8px; }
+            .note { padding: 12px 14px; font-size: 1rem; }
+            .meta-box { padding: 14px 14px; }
+            .playground { padding: 14px; margin-top: 26px; }
+            .playground-body { grid-template-columns: 1fr; gap: 12px; }
+            .playground-header { gap: 10px; }
+            .playground-label { font-size: 0.72rem; }
+            .playground-textarea, .playground-output { min-height: 140px; font-size: 0.85rem; padding: 12px; }
+            .learn-footer-nav { flex-direction: column; gap: 10px; margin-top: 26px; padding-top: 18px; }
+            .ghost-btn, .primary-btn { width: 100%; text-align: center; }
+            .primary-btn { font-size: 0.9rem; padding: 13px 18px; }
+            .modal-content { padding: 26px 18px; border-radius: 18px; }
+            .modal-icon { font-size: 3rem; }
+            .modal-title { font-size: 1.4rem; }
+            .modal-text { font-size: 1rem; margin-bottom: 22px; }
+            .modal-actions { flex-direction: column; }
+            .site-footer { padding: 22px 14px; font-size: 0.82rem; margin-top: 40px; }
+            body { font-size: 1.08rem; }
         }
         .playground-label { display: block; font-size: 0.75rem; font-weight: 800; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
         .playground-textarea { width: 100%; min-height: 180px; background: #05070c; color: #e2e8f0; border: 1px solid var(--border); border-radius: 8px; padding: 14px; font-family: var(--mono); font-size: 0.92rem; line-height: 1.6; resize: vertical; }
