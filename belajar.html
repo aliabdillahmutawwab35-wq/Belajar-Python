@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Pembelajaran - Akademi Python</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #1e293b;
+            --panel: #2d3748;
+            --panel-2: #4a5568;
+            --border: #718096;
+            --text: #e2e8f0;
+            --text-dim: #a0aec0;
+            --bright: #f7fafc;
+            --blue: #63b3ed;
+            --blue-hover: #4299e1;
+            --blue-rgb: 99, 179, 237;
+            --green: #68d391;
+            --yellow: #f6e05e;
+            --red: #fc8181;
+            --accent: linear-gradient(135deg, #63b3ed, #7f9cf5);
+            --radius: 12px;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            --font: 'Plus Jakarta Sans', sans-serif;
+            --mono: 'Fira Code', monospace;
+        }
+
+        [data-theme="light"] {
+            --bg: #f1f5f9;
+            --panel: #ffffff;
+            --panel-2: #e2e8f0;
+            --border: #cbd5e1;
+            --text: #2d3748;
+            --text-dim: #718096;
+            --bright: #1a202c;
+            --blue: #4a90e2;
+            --blue-hover: #3182ce;
+            --blue-rgb: 74, 144, 226;
+            --green: #48bb78;
+            --yellow: #ecc94b;
+            --red: #f56565;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease; }
+        html { scroll-behavior: smooth; }
+        body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.7; min-height: 100vh; }
+        button { font-family: inherit; }
+
+        .site-header { position: sticky; top: 0; z-index: 50; background: var(--panel); border-bottom: 1px solid var(--border); box-shadow: var(--shadow); backdrop-filter: blur(10px); background: rgba(45, 55, 72, 0.95); }
+        .header-inner { max-width: 1140px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; }
+        .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.25rem; color: var(--bright); text-decoration: none; }
+        .brand .logo { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, var(--blue), var(--green)); display: grid; place-items: center; font-family: var(--mono); font-weight: 700; color: var(--bright); font-size: 0.95rem; box-shadow: 0 4px 12px rgba(var(--blue-rgb), 0.25); }
+
+        
+        .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.25rem; color: var(--bright); text-decoration: none; }
+        .brand .logo { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, var(--blue), var(--green)); display: grid; place-items: center; font-family: var(--mono); font-weight: 700; color: var(--bright); font-size: 0.95rem; box-shadow: 0 4px 12px rgba(var(--blue-rgb), 0.25); }
+
+        .header-controls { display: flex; align-items: center; gap: 12px; }
+        .main-nav { display: flex; gap: 6px; background: var(--panel-2); padding: 5px; border-radius: 10px; border: 1px solid var(--border); }
+        .nav-btn { border: none; background: transparent; color: var(--text-dim); font-weight: 600; font-size: 0.9rem; padding: 8px 18px; border-radius: 7px; cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.2s; }
+        .nav-btn:hover { color: var(--bright); }
+        .nav-btn.active { background: var(--blue); color: var(--bright); box-shadow: 0 2px 8px rgba(var(--blue-rgb), 0.25); }
+
+        .theme-toggle-btn { background: var(--panel-2); border: 1px solid var(--border); color: var(--bright); width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; cursor: pointer; font-size: 1.1rem; transition: transform 0.2s, background-color 0.2s; }
+        .theme-toggle-btn:hover { transform: scale(1.05); background: var(--border); }
+
+        .wrap { max-width: 1140px; margin: 0 auto; padding: 40px 24px 80px; }
+        .page-intro { margin-bottom: 32px; }
+        .page-intro h1 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); color: var(--bright); line-height: 1.25; margin-bottom: 10px; font-weight: 800; letter-spacing: -0.02em; }
+        .page-intro p { color: var(--text-dim); max-width: 68ch; font-size: 1.05rem; }
+
+        .learn-layout { display: grid; grid-template-columns: 280px 1fr; gap: 32px; align-items: start; }
+        .topic-nav { position: sticky; top: 96px; z-index: 10; }
+        .dropdown { position: relative; background: var(--panel); border: 2px solid var(--border); border-radius: var(--radius); cursor: pointer; user-select: none; }
+        .dropdown-selected { padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: var(--bright); }
+        .dropdown-arrow { transition: transform 0.3s; }
+        .dropdown.active .dropdown-arrow { transform: rotate(180deg); }
+        .dropdown-menu { position: absolute; top: 100%; left: 0; right: 0; background: var(--panel); border: 2px solid var(--border); border-radius: var(--radius); margin-top: 8px; padding: 8px; display: none; box-shadow: var(--shadow); z-index: 20; max-height: 400px; overflow-y: auto; }
+        .dropdown.active .dropdown-menu { display: block; animation: fade 0.2s ease; }
+        
+        /* Modal */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(4px); display: grid; place-items: center; z-index: 100; padding: 20px; }
+        .modal-overlay.hidden { display: none; }
+        .modal-actions { display: flex; gap: 12px; justify-content: center; }
+        .topic-btn { width: 100%; text-align: left; border: 1px solid transparent; background: transparent; color: var(--text); padding: 12px; border-radius: 8px; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+        .topic-btn:hover { background: rgba(var(--blue-rgb), 0.1); color: var(--blue); }
+        .topic-btn.active { background: rgba(var(--blue-rgb), 0.2); color: var(--blue); font-weight: 700; border-color: var(--blue); box-shadow: 0 4px 15px rgba(var(--blue-rgb), 0.2); }
+
+        .topic-content { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px; min-height: 500px; box-shadow: var(--shadow); }
+        .topic-panel { display: none; }
+        .topic-panel.active { display: block; animation: fade 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+        .topic-panel h2 { font-size: 1.7rem; color: var(--bright); margin-bottom: 18px; font-weight: 800; border-bottom: 2px solid var(--border); padding-bottom: 12px; }
+        .topic-panel h3 { font-size: 1.2rem; color: var(--blue); margin: 28px 0 12px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+        .topic-panel p { margin-bottom: 16px; font-size: 1.02rem; }
+        .topic-panel ul { margin: 0 0 18px 22px; }
+        .topic-panel li { margin-bottom: 8px; font-size: 1.02rem; }
+        .topic-panel strong { color: var(--bright); }
+        .topic-panel code.inline { font-family: var(--mono); background: var(--panel-2); border: 1px solid var(--border); padding: 2px 8px; border-radius: 6px; font-size: 0.9em; color: var(--yellow); }
+
+        .code-block { background: #05070c; border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin: 18px 0 24px; overflow-x: auto; box-shadow: inset 0 2px 6px rgba(0,0,0,0.5); position: relative; }
+        [data-theme="light"] .code-block { background: #0f172a; }
+        .code-actions { position: absolute; top: 8px; right: 8px; display: flex; gap: 6px; }
+        .code-action-btn { background: var(--panel-2); border: 1px solid var(--border); color: var(--text-dim); padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+        .code-action-btn:hover { color: var(--bright); border-color: var(--blue); background: var(--border); }
+        .code-block pre { font-family: var(--mono); font-size: 0.92rem; line-height: 1.7; color: #e2e8f0; white-space: pre; }
+        .code-block .c { color: #64748b; font-style: italic; }
+        .code-block .k { color: #f43f5e; font-weight: 600; }
+        .code-block .s { color: #4ade80; }
+        .code-block .f { color: #38bdf8; font-weight: 600; }
+        .code-block .n { color: #facc15; }
+
+        .note { background: rgba(56, 189, 248, 0.1); border-left: 4px solid var(--blue); border-radius: 0 10px 10px 0; padding: 16px 20px; margin: 20px 0; font-size: 0.98rem; }
+        .note strong { color: var(--blue); }
+
+        .playground { background: var(--panel-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-top: 36px; }
+        .playground-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+        .playground-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+        .playground-body { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        @media (max-width: 720px) { .playground-body { grid-template-columns: 1fr; } }
+        .playground-label { display: block; font-size: 0.75rem; font-weight: 800; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+        .playground-textarea { width: 100%; min-height: 180px; background: #05070c; color: #e2e8f0; border: 1px solid var(--border); border-radius: 8px; padding: 14px; font-family: var(--mono); font-size: 0.92rem; line-height: 1.6; resize: vertical; }
+        [data-theme="light"] .playground-textarea { background: #0f172a; }
+        .playground-textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(var(--blue-rgb), 0.15); }
+        .playground-output { width: 100%; min-height: 180px; background: #05070c; color: #e2e8f0; border: 1px solid var(--border); border-radius: 8px; padding: 14px; font-family: var(--mono); font-size: 0.92rem; line-height: 1.6; overflow-x: auto; margin: 0; white-space: pre-wrap; word-wrap: break-word; }
+        [data-theme="light"] .playground-output { background: #0f172a; }
+        .modal-content { background: var(--panel); border: 2px solid var(--blue); border-radius: 24px; padding: 40px; max-width: 480px; width: 100%; text-align: center; box-shadow: 0 0 40px rgba(var(--blue-rgb), 0.2); animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .modal-icon { font-size: 4rem; margin-bottom: 16px; line-height: 1; }
+        .modal-title { color: var(--bright); font-size: 1.8rem; margin-bottom: 12px; font-weight: 800; }
+        .modal-text { color: var(--text-dim); margin-bottom: 28px; font-size: 1.05rem; }
+
+        .meta-box { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin: 18px 0; }
+        .meta-box h4 { font-size: 0.85rem; color: var(--blue); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+        .meta-box p { margin-bottom: 6px; color: var(--text-dim); font-size: 0.95rem; }
+        .meta-box p:last-child { margin-bottom: 0; }
+
+        .learn-footer-nav { display: flex; justify-content: space-between; gap: 16px; margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--border); }
+        .ghost-btn { background: transparent; border: 1px solid var(--border); color: var(--text); padding: 11px 22px; border-radius: 9px; font-weight: 600; font-size: 0.92rem; cursor: pointer; transition: all 0.2s; }
+        .ghost-btn:hover { border-color: var(--blue); color: var(--bright); background: var(--panel-2); }
+        .primary-btn { background: linear-gradient(135deg, #0284c7, #2563eb); border: none; color: #ffffff; padding: 14px 28px; border-radius: var(--radius); font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4); text-transform: uppercase; letter-spacing: 0.05em; }
+        .primary-btn:hover { background: linear-gradient(135deg, #0369a1, #1d4ed8); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6); }
+
+        .site-footer { border-top: 1px solid var(--border); padding: 32px 24px; text-align: center; font-size: 0.88rem; color: var(--text-dim); background: var(--panel); margin-top: 60px; }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand">
+                <span class="logo" aria-hidden="true">Py</span>
+                Akademi Python
+            </a>
+            <div class="header-controls">
+                <nav class="main-nav" aria-label="Navigasi utama">
+                    <a href="belajar.html" class="nav-btn active">Belajar Materi</a>
+                    <a href="ujian.html" class="nav-btn">Ujian</a>
+                </nav>
+                <button class="theme-toggle-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="Ubah Tema">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap" id="page-belajar">
+        <div class="page-intro">
+            <p style="color:var(--blue);font-weight:700;font-size:0.9rem;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:8px;">Bab 1</p>
+            <h1>Dasar-Dasar Python</h1>
+            <p>Panduan interaktif lengkap berbahasa Indonesia untuk menguasai dasar pemrograman Python dari nol. Bab ini terdiri dari 8 sub bab yang dilengkapi penjelasan, contoh kode, dan playground interaktif.</p>
+        </div>
+
+        <div class="learn-layout">
+            <nav class="topic-nav" aria-label="Daftar sub bab">
+                <div class="dropdown" id="topic-dropdown" onclick="toggleDropdown(event)">
+                    <div class="dropdown-selected">
+                        <span id="dropdown-label">Sub Bab 1. Pengenalan &amp; Instalasi</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                    <div class="dropdown-menu" onclick="event.stopPropagation()">
+                        <button class="topic-btn active" data-topic="0" onclick="selectTopic(0)">Sub Bab 1. Pengenalan &amp; Instalasi</button>
+                        <button class="topic-btn" data-topic="1" onclick="selectTopic(1)">Sub Bab 2. Variabel &amp; Tipe Data</button>
+                        <button class="topic-btn" data-topic="2" onclick="selectTopic(2)">Sub Bab 3. Operator</button>
+                        <button class="topic-btn" data-topic="3" onclick="selectTopic(3)">Sub Bab 4. Seleksi Kondisi</button>
+                        <button class="topic-btn" data-topic="4" onclick="selectTopic(4)">Sub Bab 5. Perulangan</button>
+                        <button class="topic-btn" data-topic="5" onclick="selectTopic(5)">Sub Bab 6. Fungsi</button>
+                        <button class="topic-btn" data-topic="6" onclick="selectTopic(6)">Sub Bab 7. List &amp; Dictionary</button>
+                        <button class="topic-btn" data-topic="7" onclick="selectTopic(7)">Sub Bab 8. OOP Dasar</button>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="topic-content">
+                <div id="topic-container"></div>
+                <div class="learn-footer-nav">
+                    <button class="ghost-btn" id="prev-topic" onclick="stepTopic(-1)">Topik Sebelumnya</button>
+                    <button class="primary-btn" id="next-topic" onclick="stepTopic(1)">Topik Berikutnya</button>
+                </div>
+
+                <div class="playground" id="playground">
+                    <div class="playground-header">
+                        <div>
+                            <h3 style="margin:0;color:var(--bright);font-size:1.1rem;">Live Python Playground</h3>
+                            <p style="margin:4px 0 0;color:var(--text-dim);font-size:0.9rem;">Tulis atau tempel kode Python di sini, lalu klik Jalankan untuk melihat hasilnya langsung.</p>
+                        </div>
+                        <div class="playground-actions">
+                            <button class="ghost-btn" onclick="clearPlayground()" style="padding:8px 14px;font-size:0.85rem;">Bersihkan</button>
+                            <button class="primary-btn" onclick="runPython()" style="padding:8px 16px;font-size:0.85rem;">Jalankan Kode</button>
+                        </div>
+                    </div>
+                    <div class="playground-body">
+                        <div class="playground-editor">
+                            <label class="playground-label" for="py-editor">Kode Python</label>
+                            <textarea id="py-editor" class="playground-textarea" spellcheck="false">print("Halo, Dunia!")</textarea>
+                        </div>
+                        <div class="playground-output-wrap">
+                            <label class="playground-label">Output</label>
+                            <pre id="py-output" class="playground-output">Klik "Jalankan Kode" untuk melihat output.</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="completion-modal" class="modal-overlay hidden">
+            <div class="modal-content">
+                <div class="modal-icon">🏆</div>
+                <h2 class="modal-title">Level Selesai!</h2>
+                <p class="modal-text">Selamat! Kamu telah menyelesaikan seluruh materi <strong>Bab 1: Dasar-Dasar Python</strong> (8 Sub Bab). Kamu siap untuk tantangan berikutnya!</p>
+                <div class="modal-actions">
+                    <button class="ghost-btn" onclick="closeModal()">Tutup</button>
+                    <a href="ujian.html" class="primary-btn" style="text-decoration:none;display:inline-block;">Mulai Ujian</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        Akademi Python &bull; Materi mengacu pada ebook Dasar Pemrograman Python oleh Noval Agung Prayogo
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/skulpt/dist/skulpt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/skulpt/dist/skulpt-stdlib.js"></script>
+    <script>
+        function outf(text) {
+            const out = document.getElementById("py-output");
+            out.innerText += text;
+        }
+        function builtinRead(x) {
+            if (Sk.builtinFiles === undefined || Sk.builtinFiles["files"][x] === undefined)
+                throw "File not found: '" + x + "'";
+            return Sk.builtinFiles["files"][x];
+        }
+        function runPython() {
+            const prog = document.getElementById("py-editor").value;
+            const out = document.getElementById("py-output");
+            out.innerText = "";
+            Sk.pre = "py-output";
+            Sk.configure({ output: outf, read: builtinRead });
+            (Sk.TurtleGraphics || (Sk.TurtleGraphics = {})).target = 'py-output';
+            const myPromise = Sk.misceval.asyncToPromise(function() {
+                return Sk.importMainWithBody("<stdin>", false, prog, true);
+            });
+            myPromise.then(function(mod) {
+            }, function(err) {
+                out.innerText = err.toString();
+            });
+        }
+        function clearPlayground() {
+            document.getElementById("py-editor").value = "";
+            document.getElementById("py-output").innerText = "";
+        }
+
+        // Theme management
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('py_theme', theme);
+            const btn = document.getElementById('theme-toggle');
+            if (btn) btn.innerText = theme === 'light' ? '☀️' : '🌙';
+        }
+
+        function toggleTheme() {
+            const current = localStorage.getItem('py_theme') || 'dark';
+            setTheme(current === 'dark' ? 'light' : 'dark');
+        }
+
+        // Initialize theme on load
+        (function() {
+            const saved = localStorage.getItem('py_theme') || 'dark';
+            setTheme(saved);
+        })();
+
+        const topics = [
+            {
+                title: "Sub Bab 1. Pengenalan & Instalasi Python",
+                content: `<p>Python adalah bahasa pemrograman tingkat tinggi yang sangat populer karena sintaksnya yang bersih, mudah dibaca, dan mirip seperti bahasa Inggris sehari-hari. Python dirancang agar pemula dapat langsung fokus pada pemecahan masalah tanpa terbebani aturan penulisan yang rumit.</p><h3>Ciri Khas & Keunggulan Python</h3><ul><li><strong>Sintaks Bersih & Mudah Dibaca:</strong> Kode Python sangat mirip bahasa Inggris, membuatnya sangat ramah bagi pemula.</li><li><strong>Berbasis Indentasi:</strong> Python menggunakan spasi/indentasi untuk menentukan blok kode, bukan kurung kurawal <code class="inline">{ }</code> seperti bahasa lain.</li><li><strong>Interpretatif:</strong> Kode dijalankan baris per baris oleh interpreter, sehingga proses uji coba menjadi sangat cepat.</li><li><strong>Multi-paradigma:</strong> Mendukung pemrograman prosedural, fungsional, maupun Berorientasi Objek (OOP).</li><li><strong>Pustaka (Library) Sangat Luas:</strong> Memiliki modul bawaan dan pihak ketiga yang melimpah untuk berbagai keperluan (AI, web, data science, otomatisasi).</li></ul><h3>Cara Instalasi Python di Laptop</h3><p>Agar Python dapat dijalankan di komputer atau laptopmu, ikuti langkah-langkah instalasi berikut:</p><ol style="margin: 0 0 18px 22px;"><li><strong>Unduh Penginstal Resmi:</strong> Kunjungi situs resmi di <a href="https://www.python.org/downloads/" target="_blank" style="color: var(--blue);">python.org/downloads</a> dan unduh versi terbaru untuk sistem operasi Windows, macOS, atau Linux.</li><li><strong>Jalankan Berkas Unduhan:</strong> Buka berkas instalasi yang telah diunduh. <strong>PENTING:</strong> Pastikan kamu mencentang opsi <code class="inline">Add python.exe to PATH</code> di bagian bawah jendela instalasi sebelum mengeklik <em>Install Now</em>.</li><li><strong>Selesaikan Instalasi:</strong> Tunggu hingga proses selesai, lalu klik <em>Close</em>.</li><li><strong>Verifikasi Instalasi:</strong> Buka Command Prompt (CMD) di Windows atau Terminal di macOS/Linux, lalu ketik perintah berikut untuk memastikan Python terpasang dengan benar:</li></ol><div class="code-block"><pre>python --version</pre></div><p>Jika muncul versi Python (misalnya <code class="inline">Python 3.x.x</code>), artinya Python sudah siap digunakan di laptopmu!</p><h3>Program Pertama: Hello World</h3><div class="meta-box"><h4>Kegunaan / Fungsi</h4><p><code class="inline">print()</code> adalah fungsi bawaan utama di Python yang bertugas menampilkan teks, angka, atau hasil perhitungan ke layar monitor (output konsol).</p><h4>Penempatan Kode</h4><p>Ditulis langsung di dalam file program utama (berakhiran <code class="inline">.py</code>) pada baris mana saja sesuai urutan eksekusi yang diinginkan.</p></div><div class="code-block"><pre><span class="f">print</span>(<span class="s">"Halo, Dunia!"</span>)
+<span class="c"># Output: Halo, Dunia!</span></pre></div><h3>Komentar dalam Kode</h3><div class="meta-box"><h4>Kegunaan / Fungsi</h4><p>Komentar digunakan untuk menulis catatan penjelas di dalam kode sumber. Komentar sepenuhnya <strong>diabaikan oleh interpreter Python</strong> dan tidak akan dieksekusi.</p><h4>Penempatan Kode</h4><p>Dapat ditempatkan di baris baru secara mandiri atau di akhir baris setelah perintah kode, diawali dengan simbol pagar (<code class="inline">#</code>).</p></div><div class="code-block"><pre><span class="c"># Komentar baris penuh: Program cetak salam</span>
+<span class="f">print</span>(<span class="s">"Selamat Belajar Python!"</span>)  <span class="c"># Komentar di ujung baris</span></pre></div><div class="note"><strong>Tips Belajar:</strong> Selalu biasakan menulis kode secara mandiri dan eksperimen dengan mengubah teks di dalam <code class="inline">print()</code>.</div>`
+            },
+            {
+                title: "Sub Bab 2. Variabel & Tipe Data",
+                content: `<p>Variabel adalah wadah atau tempat penyimpanan di dalam memori komputer yang digunakan untuk menampung nilai data. Di Python, kamu tidak perlu mendeklarasikan tipe data secara manual karena Python mendeteksinya secara otomatis saat pemberian nilai (assignment).</p><div class="meta-box"><h4>Kegunaan Variabel</h4><p>Menyimpan data (seperti angka, teks, atau status) agar dapat dipanggil, diubah, dan digunakan kembali di bagian program lainnya.</p><h4>Penempatan Kode</h4><p>Biasanya didefinisikan di bagian awal program atau sebelum variabel tersebut digunakan dalam operasi atau perhitungan.</p></div><div class="code-block"><pre>nama   = <span class="s">"Budi"</span>      <span class="c"># Tipe data String (teks)</span>
+umur   = <span class="n">20</span>            <span class="c"># Tipe data Integer (bilangan bulat)</span>
+tinggi = <span class="n">172.5</span>       <span class="c"># Tipe data Float (bilangan desimal)</span>
+aktif  = <span class="k">True</span>          <span class="c"># Tipe data Boolean (True / False)</span></pre></div><h3>Tipe Data Utama di Python</h3><ul><li><strong>String (<code class="inline">str</code>):</strong> Kumpulan karakter atau teks yang diapit tanda kutip tunggal atau ganda.</li><li><strong>Integer (<code class="inline">int</code>):</strong> Bilangan bulat tanpa komponen desimal.</li><li><strong>Float (<code class="inline">float</code>):</strong> Bilangan pecahan atau desimal yang menggunakan tanda titik (<code class="inline">.</code>).</li><li><strong>Boolean (<code class="inline">bool</code>):</strong> Nilai kebenaran yang hanya memiliki dua kondisi yaitu <code class="inline">True</code> atau <code class="inline">False</code>.</li></ul><div class="meta-box"><h4>Kegunaan f-string (Formatted String)</h4><p>Memungkinkan penyisipan nilai variabel secara langsung ke dalam string dengan sangat rapi dan mudah dibaca tanpa operator penyambung (<code class="inline">+</code>).</p><h4>Penempatan Kode</h4><p>Ditulis di dalam fungsi cetak, diawali dengan huruf <code class="inline">f</code> sebelum tanda kutip pembuka, dan variabel dibungkus kurung kurawal <code class="inline">{variabel}</code>.</p></div><div class="code-block"><pre>nama = <span class="s">"Ani"</span>
+skor = <span class="n">95</span>
+<span class="f">print</span>(<span class="s">f"Halo </span><span class="n">{nama}</span><span class="s">, skor ujian kamu adalah </span><span class="n">{skor}</span><span class="s">."</span>)</pre></div>`
+            },
+            {
+                title: "Sub Bab 3. Operator",
+                content: `<p>Operator adalah simbol khusus yang digunakan untuk melakukan operasi matematika, manipulasi nilai, atau perbandingan antar variabel.</p><h3>Operator Aritmatika</h3><div class="meta-box"><h4>Kegunaan / Fungsi</h4><p>Digunakan untuk melakukan perhitungan matematika dasar seperti penjumlahan, pengurangan, perkalian, pembagian, hingga sisa bagi.</p><h4>Penempatan Kode</h4><p>Diletakkan di antara dua operand (variabel atau angka), misalnya <code class="inline">a + b</code>.</p></div><div class="code-block"><pre>a = <span class="n">10</span>
+b = <span class="n">3</span>
+<span class="f">print</span>(a + b)   <span class="c"># 13  (Penjumlahan)</span>
+<span class="f">print</span>(a - b)   <span class="c"># 7   (Pengurangan)</span>
+<span class="f">print</span>(a * b)   <span class="c"># 30  (Perkalian)</span>
+<span class="f">print</span>(a / b)   <span class="c"># 3.33 (Pembagian biasa)</span>
+<span class="f">print</span>(a // b)  <span class="c"># 3   (Pembagian bulat / floor division)</span>
+<span class="f">print</span>(a % b)   <span class="c"># 1   (Sisa bagi / modulus)</span>
+<span class="f">print</span>(a ** b)  <span class="c"># 1000 (Pangkat / exponent)</span></pre></div><h3>Prioritas Operator</h3><p>Python mengikuti kaidah matematika standar. Operasi perkalian, pembagian, dan pangkat dikerjakan terlebih dahulu dibandingkan penjumlahan dan pengurangan, kecuali diberi tanda kurung <code class="inline">( )</code>.</p><div class="code-block"><pre><span class="f">print</span>(<span class="n">5</span> + <span class="n">2</span> * <span class="n">3</span>)      <span class="c"># Hasil: 11 (perkalian didahulukan)</span>
+<span class="f">print</span>((<span class="n">5</span> + <span class="n">2</span>) * <span class="n">3</span>)  <span class="c"># Hasil: 21 (kurung diprioritaskan)</span></pre></div><div class="note"><strong>Catatan Penting:</strong> Selalu gunakan tanda kurung untuk memperjelas logika perhitungan yang kompleks agar mudah dibaca oleh programmer lain.</div>`
+            },
+            {
+                title: "Sub Bab 4. Seleksi Kondisi",
+                content: `<p>Seleksi kondisi memungkinkan program membuat keputusan dan menjalankan blok kode yang berbeda berdasarkan kondisi tertentu benar (<code class="inline">True</code>) atau salah (<code class="inline">False</code>).</p><div class="meta-box"><h4>Kegunaan / Fungsi</h4><p>Mengatur alur percabangan program menggunakan rangkaian keyword <code class="inline">if</code>, <code class="inline">elif</code> (else if), dan <code class="inline">else</code>.</p><h4>Penempatan Kode</h4><p>Ditempatkan pada bagian program yang memerlukan pengujian kondisi. Setiap blok kode di bawah <code class="inline">if</code> wajib menjorok (indentasi 4 spasi) ke dalam.</p></div><div class="code-block"><pre>nilai = <span class="n">82</span>
+
+<span class="k">if</span> nilai &gt;= <span class="n">85</span>:
+    <span class="f">print</span>(<span class="s">"Predikat: A (Sangat Baik)"</span>)
+<span class="k">elif</span> nilai &gt;= <span class="n">70</span>:
+    <span class="f">print</span>(<span class="s">"Predikat: B (Baik)"</span>)
+<span class="k">else</span>:
+    <span class="f">print</span>(<span class="s">"Predikat: C (Cukup)"</span>)
+
+<span class="c"># Output: Predikat: B (Baik)</span></pre></div><h3>Operator Pembanding</h3><ul><li><code class="inline">==</code> Sama dengan</li><li><code class="inline">!=</code> Tidak sama dengan</li><li><code class="inline">&gt;</code> Lebih besar dari, <code class="inline">&lt;</code> Lebih kecil dari</li><li><code class="inline">&gt;=</code> Lebih besar atau sama dengan, <code class="inline">&lt;=</code> Lebih kecil atau sama dengan</li></ul><div class="note"><strong>Aturan Indentasi:</strong> Python sangat ketat terhadap spasi di awal baris kode (indentasi). Pastikan konsisten menggunakan 4 spasi untuk blok kode di dalam <code class="inline">if</code>.</div>`
+            },
+            {
+                title: "Sub Bab 5. Perulangan",
+                content: `<p>Perulangan (looping) digunakan untuk mengeksekusi blok kode yang sama secara berulang-ulang tanpa harus menulis ulang kode tersebut secara manual.</p><h3>Perulangan For</h3><div class="meta-box"><h4>Kegunaan / Fungsi</h4><p>Mengulang eksekusi kode sebanyak jumlah yang sudah pasti atau iterasi melalui elemen dalam suatu urutan (seperti <code class="inline">range()</code> atau list).</p><h4>Penempatan Kode</h4><p>Digunakan saat jumlah perulangan sudah diketahui sebelumnya.</p></div><div class="code-block"><pre><span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="n">3</span>):
+    <span class="f">print</span>(<span class="s">f"Iterasi ke-</span><span class="n">{i}</span><span class="s">"</span>)
+
+<span class="c"># Output: Iterasi ke-0, Iterasi ke-1, Iterasi ke-2</span></pre></div><h3>Perulangan While</h3><div class="meta-box"><h4>Kegunaan / Fungsi</h4><p>Mengulang eksekusi kode terus-menerus selama kondisi yang diuji bernilai <code class="inline">True</code>.</p><h4>Penempatan Kode</h4><p>Digunakan ketika jumlah perulangan belum pasti dan bergantung pada perubahan kondisi di dalam perulangan.</p></div><div class="code-block"><pre>sumber = <span class="n">3</span>
+<span class="k">while</span> sumber &gt; <span class="n">0</span>:
+    <span class="f">print</span>(<span class="s">f"Hitung mundur: </span><span class="n">{sumber}</span><span class="s">"</span>)
+    sumber -= <span class="n">1</span>
+
+<span class="f">print</span>(<span class="s">"Selesai!"</span>)</pre></div><div class="note"><strong>Peringatan Infinite Loop:</strong> Pastikan variabel pengendali pada <code class="inline">while</code> mengalami perubahan nilai agar perulangan bisa berhenti dan tidak berjalan selamanya.</div>`
+            },
+            {
+                title: "Sub Bab 6. Fungsi",
+                content: `<p>Fungsi adalah blok kode terorganisasi yang dapat digunakan kembali untuk menjalankan tugas spesifik. Dengan fungsi, kode menjadi lebih modular, rapi, dan mudah di-maintenance.</p><div class="meta-box"><h4>Kegunaan Keyword <code class="inline">def</code></h4><p>Digunakan untuk mendefinisikan atau membuat fungsi baru beserta nama dan parameternya.</p><h4>Penempatan Kode</h4><p>Biasanya diletakkan di bagian atas file program atau di dalam modul terpisah sebelum fungsi tersebut dipanggil.</p></div><div class="code-block"><pre><span class="k">def</span> <span class="f">sapa_pengguna</span>(nama):
+    <span class="k">return</span> <span class="s">f"Halo, </span><span class="n">{nama}</span><span class="s">! Selamat datang."</span>
+
+pesan = <span class="f">sapa_pengguna</span>(<span class="s">"Rizky"</span>)
+<span class="f">print</span>(pesan)</pre></div><div class="meta-box"><h4>Kegunaan Keyword <code class="inline">return</code></h4><p>Mengembalikan hasil akhir dari perhitungan atau pemrosesan di dalam fungsi agar dapat ditampung ke dalam variabel di luar fungsi.</p><h4>Penempatan Kode</h4><p>Ditempatkan di bagian akhir proses atau di titik di mana fungsi selesai menghitung hasilnya.</p></div><div class="code-block"><pre><span class="k">def</span> <span class="f">hitung_luas_persegi</span>(sisi):
+    <span class="k">return</span> sisi * sisi
+
+luas = <span class="f">hitung_luas_persegi</span>(<span class="n">5</span>)
+<span class="f">print</span>(<span class="s">f"Luas persegi: </span><span class="n">{luas}</span><span class="s">"</span>)  <span class="c"># Output: Luas persegi: 25</span></pre></div>`
+            },
+            {
+                title: "Sub Bab 7. List & Dictionary",
+                content: `<p>Struktur data memungkinkan kita menyimpan banyak nilai dalam satu variabel. Dua struktur data paling esensial di Python adalah List dan Dictionary.</p><h3>List (Daftar Berurutan)</h3><div class="meta-box"><h4>Kegunaan List</h4><p>Menyimpan sekumpulan data secara berurutan di mana setiap elemen memiliki nomor indeks (dimulai dari 0) dan isinya dapat diubah (mutable).</p><h4>Penempatan Kode</h4><p>Ditulis menggunakan tanda kurung siku <code class="inline">[ ]</code>.</p></div><div class="code-block"><pre>buah = [<span class="s">"apel"</span>, <span class="s">"jeruk"</span>, <span class="s">"mangga"</span>]
+<span class="f">print</span>(buah[<span class="n">0</span>])      <span class="c"># Mengakses item pertama: apel</span>
+buah.<span class="f">append</span>(<span class="s">"anggur"</span>) <span class="c"># Menambah item baru di akhir list</span></pre></div><h3>Dictionary (Data Berpasangan Key-Value)</h3><div class="meta-box"><h4>Kegunaan Dictionary</h4><p>Menyimpan data dengan sistem kunci (<code class="inline">key</code>) dan nilai (<code class="inline">value</code>), sangat ideal untuk merepresentasikan objek terstruktur.</p><h4>Penempatan Kode</h4><p>Ditulis menggunakan tanda kurung kurawal <code class="inline">{ }</code> dengan format <code class="inline">"key": value</code>.</p></div><div class="code-block"><pre>mahasiswa = {
+    <span class="s">"nim"</span>: <span class="s">"A11.2024.12345"</span>,
+    <span class="s">"nama"</span>: <span class="s">"Siti Aminah"</span>,
+    <span class="s">"ipk"</span>: <span class="n">3.85</span>
+}
+
+<span class="f">print</span>(mahasiswa[<span class="s">"nama"</span>])  <span class="c"># Output: Siti Aminah</span></pre></div>`
+            },
+            {
+                title: "Sub Bab 8. OOP Dasar",
+                content: `<p>Pemrograman Berorientasi Objek (OOP) adalah paradigma pemrograman yang menyusun program ke dalam objek yang memiliki atribut (data) dan method (fungsi).</p><div class="meta-box"><h4>Kegunaan Class &amp; Constructor (<code class="inline">__init__</code>)</h4><p><code class="inline">class</code> bertindak sebagai cetak biru (blueprint), sedangkan <code class="inline">__init__</code> adalah fungsi inisialisasi yang otomatis dijalankan saat objek baru dibuat.</p><h4>Penempatan Kode</h4><p>Didefinisikan di bagian atas program menggunakan keyword <code class="inline">class NamaClass:</code>.</p></div><div class="code-block"><pre><span class="k">class</span> <span class="f">Mobil</span>:
+    <span class="k">def</span> <span class="f">__init__</span>(<span class="k">self</span>, merk, warna):
+        <span class="k">self</span>.merk = merk
+        <span class="k">self</span>.warna = warna
+
+    <span class="k">def</span> <span class="f">info</span>(<span class="k">self</span>):
+        <span class="k">return</span> <span class="f">f"Mobil merk </span><span class="n">{self.merk}</span><span class="f"> berwarna </span><span class="n">{self.warna}</span><span class="f">"</span>
+
+<span class="c"># Membuat Objek (Instansiasi)</span>
+mobilku = <span class="f">Mobil</span>(<span class="s">"Honda"</span>, <span class="s">"Hitam"</span>)
+<span class="f">print</span>(mobilku.<span class="f">info</span>())</pre></div><h3>Istilah Penting dalam OOP</h3><ul><li><strong>Class:</strong> Template atau rancangan dasar objek.</li><li><strong>Object:</strong> Wujud nyata atau instansiasi dari sebuah class.</li><li><strong>Attribute:</strong> Variabel yang melekat pada objek.</li><li><strong>Method:</strong> Fungsi yang berada di dalam class dan mendefinisikan perilaku objek.</li></ul>`
+            }
+        ];
+
+        let currentTopic = 0;
+
+        function initLearn() {
+            const container = document.getElementById('topic-container');
+            container.innerHTML = topics.map((t, i) => `
+                <section class="topic-panel ${i === 0 ? 'active' : ''}" data-panel="${i}">
+                    <h2>${t.title}</h2>
+                    ${t.content}
+                </section>
+            `).join('');
+            
+            document.querySelectorAll('.code-block').forEach(block => {
+                const actions = document.createElement('div');
+                actions.className = 'code-actions';
+                
+                const copyBtn = document.createElement('button');
+                copyBtn.className = 'code-action-btn';
+                copyBtn.innerText = 'Copy';
+                copyBtn.onclick = () => {
+                    const code = block.querySelector('pre').innerText;
+                    navigator.clipboard.writeText(code);
+                    copyBtn.innerText = 'Copied!';
+                    setTimeout(() => copyBtn.innerText = 'Copy', 2000);
+                };
+
+                const tryBtn = document.createElement('button');
+                tryBtn.className = 'code-action-btn';
+                tryBtn.innerText = 'Coba Live';
+                tryBtn.onclick = () => {
+                    const code = block.querySelector('pre').innerText;
+                    document.getElementById('py-editor').value = code;
+                    document.getElementById('playground').scrollIntoView({ behavior: 'smooth' });
+                };
+
+                actions.appendChild(copyBtn);
+                actions.appendChild(tryBtn);
+                block.appendChild(actions);
+            });
+
+            showTopic(0);
+        }
+
+        function showTopic(index) {
+            currentTopic = index;
+            document.querySelectorAll('.topic-panel').forEach(p => {
+                p.classList.toggle('active', Number(p.dataset.panel) === index);
+            });
+            document.querySelectorAll('.topic-btn').forEach(b => {
+                b.classList.toggle('active', Number(b.dataset.topic) === index);
+            });
+            document.getElementById('dropdown-label').innerText = topics[index].title;
+            
+            const isLast = index === topics.length - 1;
+            document.getElementById('prev-topic').disabled = index === 0;
+            document.getElementById('next-topic').disabled = false;
+            document.getElementById('next-topic').innerText = isLast ? 'Selesai Materi' : 'Sub Bab Berikutnya';
+            document.getElementById('next-topic').onclick = isLast ? finishTopics : () => stepTopic(1);
+            document.getElementById('prev-topic').style.opacity = index === 0 ? '0.4' : '1';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function stepTopic(direction) {
+            const next = currentTopic + direction;
+            if (next >= 0 && next < topics.length) {
+                showTopic(next);
+            }
+        }
+
+        function toggleDropdown(e) {
+            e.stopPropagation();
+            document.getElementById('topic-dropdown').classList.toggle('active');
+        }
+        function selectTopic(index) {
+            showTopic(index);
+            document.getElementById('topic-dropdown').classList.remove('active');
+        }
+        document.addEventListener('click', function() {
+            const dd = document.getElementById('topic-dropdown');
+            if(dd) dd.classList.remove('active');
+        });
+
+        function finishTopics() {
+            document.getElementById('completion-modal').classList.remove('hidden');
+        }
+        function closeModal() {
+            document.getElementById('completion-modal').classList.add('hidden');
+        }
+
+        initLearn();
+    </script>
+</body>
+</html>
