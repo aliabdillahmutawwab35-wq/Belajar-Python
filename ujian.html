@@ -49,12 +49,23 @@
         }
         * { box-sizing: border-box; margin: 0; padding: 0; transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease; }
         html { scroll-behavior: smooth; }
-        body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.7; min-height: 100vh; }
+        body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    line-height: 1.7;
+    min-height: 100vh;
+    background-image: url('img/bg-pattern-python.png');
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
         button { font-family: inherit; }
         .site-header { position: sticky; top: 0; z-index: 50; background: var(--panel); border-bottom: 1px solid var(--border); box-shadow: var(--shadow); }
         .header-inner { max-width: 1140px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
         .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.25rem; color: var(--bright); text-decoration: none; }
-        .brand .logo { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, var(--blue), var(--green)); display: grid; place-items: center; font-family: var(--mono); font-weight: 700; color: var(--bright); font-size: 0.95rem; box-shadow: 0 4px 12px rgba(var(--blue-rgb), 0.25); }
+        .brand .logo { width: 38px; height: 38px; object-fit: contain; flex-shrink: 0; display: block; }
         .header-controls { display: flex; align-items: center; gap: 12px; }
         .main-nav { display: flex; gap: 6px; background: var(--panel-2); padding: 5px; border-radius: 10px; border: 1px solid var(--border); }
         .nav-btn { border: none; background: transparent; color: var(--text-dim); font-weight: 600; font-size: 0.9rem; padding: 8px 18px; border-radius: 7px; cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.2s; }
@@ -152,13 +163,14 @@
     <header class="site-header">
         <div class="header-inner">
             <a href="index.html" class="brand">
-                <span class="logo" aria-hidden="true">Py</span>
+                <img src="img/logo.png" alt="Logo Python" class="logo">
                 Akademi Python
             </a>
             <div class="header-controls">
                 <nav class="main-nav" aria-label="Navigasi utama">
-                    <a href="index.html" class="nav-btn">Belajar Materi</a>
+                    <a href="belajar.html" class="nav-btn">Belajar Materi</a>
                     <a href="ujian.html" class="nav-btn active">Ujian</a>
+                    <a href="game.html" class="nav-btn">Game</a>
                 </nav>
                 <button class="theme-toggle-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="Ubah Tema">🌙</button>
             </div>

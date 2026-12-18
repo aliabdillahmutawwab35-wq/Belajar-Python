@@ -47,13 +47,24 @@
 
         * { box-sizing: border-box; margin: 0; padding: 0; transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease; }
         html { scroll-behavior: smooth; }
-        body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.7; min-height: 100vh; }
+        body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    line-height: 1.7;
+    min-height: 100vh;
+    background-image: url('img/bg-pattern-python.png');
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
         button { font-family: inherit; }
 
         .site-header { position: sticky; top: 0; z-index: 50; background: var(--panel); border-bottom: 1px solid var(--border); box-shadow: var(--shadow); backdrop-filter: blur(10px); background: rgba(45, 55, 72, 0.95); }
         .header-inner { max-width: 1140px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
         .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.25rem; color: var(--bright); text-decoration: none; }
-        .brand .logo { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, var(--blue), var(--green)); display: grid; place-items: center; font-family: var(--mono); font-weight: 700; color: var(--bright); font-size: 0.95rem; box-shadow: 0 4px 12px rgba(var(--blue-rgb), 0.25); }
+        .brand .logo { width: 38px; height: 38px; object-fit: contain; flex-shrink: 0; display: block; }
 
         .header-controls { display: flex; align-items: center; gap: 12px; }
         .main-nav { display: flex; gap: 6px; background: var(--panel-2); padding: 5px; border-radius: 10px; border: 1px solid var(--border); }
@@ -85,6 +96,20 @@
         .topic-btn { width: 100%; text-align: left; border: 1px solid transparent; background: transparent; color: var(--text); padding: 12px; border-radius: 8px; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
         .topic-btn:hover { background: rgba(var(--blue-rgb), 0.1); color: var(--blue); }
         .topic-btn.active { background: rgba(var(--blue-rgb), 0.2); color: var(--blue); font-weight: 700; border-color: var(--blue); box-shadow: 0 4px 15px rgba(var(--blue-rgb), 0.2); }
+
+        /* Daftar Level Game */
+        .level-panel { margin-top: 18px; background: var(--panel); border: 2px solid var(--border); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); }
+        .level-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+        .level-head .level-title { font-weight: 800; font-size: 0.92rem; color: var(--bright); }
+        .level-head .level-count { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--blue); background: rgba(var(--blue-rgb), 0.12); border: 1px solid rgba(var(--blue-rgb), 0.3); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+        .level-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+        .level-btn { position: relative; aspect-ratio: 1; display: grid; place-items: center; border: 1px solid var(--border); background: var(--panel-2); color: var(--text-dim); border-radius: 10px; font-family: var(--mono); font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: transform 0.15s, border-color 0.2s, background 0.2s, color 0.2s; }
+        .level-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--blue); color: var(--bright); }
+        .level-btn.active { border-color: var(--blue); background: rgba(var(--blue-rgb), 0.18); color: var(--bright); box-shadow: 0 0 0 2px rgba(var(--blue-rgb), 0.35); }
+        .level-btn.cleared { border-color: var(--green); color: var(--green); background: rgba(104, 211, 145, 0.14); }
+        .level-btn.cleared::after { content: '✓'; position: absolute; top: 1px; right: 5px; font-size: 0.6rem; }
+        .level-btn.locked { opacity: 0.45; cursor: not-allowed; }
+        .level-hint { margin-top: 10px; font-size: 0.72rem; line-height: 1.5; color: var(--text-dim); }
 
         .topic-content { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px; min-height: 500px; box-shadow: var(--shadow); }
         .topic-panel { display: none; }
@@ -196,13 +221,14 @@
     <header class="site-header">
         <div class="header-inner">
             <a href="index.html" class="brand">
-                <span class="logo" aria-hidden="true">Py</span>
+                <img src="img/logo.png" alt="Logo Python" class="logo">
                 Akademi Python
             </a>
             <div class="header-controls">
                 <nav class="main-nav" aria-label="Navigasi utama">
                     <a href="belajar.html" class="nav-btn active">Belajar Materi</a>
                     <a href="ujian.html" class="nav-btn">Ujian</a>
+                    <a href="game.html" class="nav-btn">Game</a>
                 </nav>
                 <button class="theme-toggle-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="Ubah Tema">🌙</button>
             </div>
@@ -233,6 +259,15 @@
                         <button class="topic-btn" data-topic="6" onclick="selectTopic(6)">Sub Bab 7. List &amp; Dictionary</button>
                         <button class="topic-btn" data-topic="7" onclick="selectTopic(7)">Sub Bab 8. OOP Dasar</button>
                     </div>
+                </div>
+
+                <div class="level-panel" aria-label="Daftar level game">
+                    <div class="level-head">
+                        <span class="level-title">🎮 Daftar Level</span>
+                        <span class="level-count" id="level-count">0/10</span>
+                    </div>
+                    <div class="level-grid" id="level-grid"></div>
+                    <p class="level-hint">Klik level untuk bermain. Selesaikan berurutan — level berikutnya terbuka setelah level sebelumnya tamat.</p>
                 </div>
             </nav>
 
@@ -340,17 +375,76 @@
             {
                 title: "Sub Bab 1. Pengenalan & Instalasi Python",
                 content: `<p>Python adalah bahasa pemrograman tingkat tinggi yang sangat populer karena sintaksnya yang bersih, mudah dibaca, dan mirip seperti bahasa Inggris sehari-hari. Python dirancang agar pemula dapat langsung fokus pada pemecahan masalah tanpa terbebani aturan penulisan yang rumit.</p><h3>Ciri Khas & Keunggulan Python</h3><ul><li><strong>Sintaks Bersih & Mudah Dibaca:</strong> Kode Python sangat mirip bahasa Inggris, membuatnya sangat ramah bagi pemula.</li><li><strong>Berbasis Indentasi:</strong> Python menggunakan spasi/indentasi untuk menentukan blok kode, bukan kurung kurawal <code class="inline">{ }</code> seperti bahasa lain.</li><li><strong>Interpretatif:</strong> Kode dijalankan baris per baris oleh interpreter, sehingga proses uji coba menjadi sangat cepat.</li><li><strong>Multi-paradigma:</strong> Mendukung pemrograman prosedural, fungsional, maupun Berorientasi Objek (OOP).</li><li><strong>Pustaka (Library) Sangat Luas:</strong> Memiliki modul bawaan dan pihak ketiga yang melimpah untuk berbagai keperluan (AI, web, data science, otomatisasi).</li></ul><h3>Cara Instalasi Python di Laptop</h3><p>Agar Python dapat dijalankan di komputer atau laptopmu, ikuti langkah-langkah instalasi berikut:</p><ol style="margin: 0 0 18px 22px;"><li><strong>Unduh Penginstal Resmi:</strong> Kunjungi situs resmi di <a href="https://www.python.org/downloads/" target="_blank" style="color: var(--blue);">python.org/downloads</a> dan unduh versi terbaru untuk sistem operasi Windows, macOS, atau Linux.</li><li><strong>Jalankan Berkas Unduhan:</strong> Buka berkas instalasi yang telah diunduh. <strong>PENTING:</strong> Pastikan kamu mencentang opsi <code class="inline">Add python.exe to PATH</code> di bagian bawah jendela instalasi sebelum mengeklik <em>Install Now</em>.</li><li><strong>Selesaikan Instalasi:</strong> Tunggu hingga proses selesai, lalu klik <em>Close</em>.</li><li><strong>Verifikasi Instalasi:</strong> Buka Command Prompt (CMD) di Windows atau Terminal di macOS/Linux, lalu ketik perintah berikut untuk memastikan Python terpasang dengan benar:</li></ol><div class="code-block"><pre>python --version</pre></div><p>Jika muncul versi Python (misalnya <code class="inline">Python 3.x.x</code>), artinya Python sudah siap digunakan di laptopmu!</p><h3>Program Pertama: Hello World</h3><div class="meta-box"><h4>Kegunaan / Fungsi</h4><p><code class="inline">print()</code> adalah fungsi bawaan utama di Python yang bertugas menampilkan teks, angka, atau hasil perhitungan ke layar monitor (output konsol).</p><h4>Penempatan Kode</h4><p>Ditulis langsung di dalam file program utama (berakhiran <code class="inline">.py</code>) pada baris mana saja sesuai urutan eksekusi yang diinginkan.</p></div><div class="code-block"><pre><span class="f">print</span>(<span class="s">"Halo, Dunia!"</span>)
-<span class="c"># Output: Halo, Dunia!</span></pre></div><h3>Komentar dalam Kode</h3><div class="meta-box"><h4>Kegunaan / Fungsi</h4><p>Komentar digunakan untuk menulis catatan penjelas di dalam kode sumber. Komentar sepenuhnya <strong>diabaikan oleh interpreter Python</strong> dan tidak akan dieksekusi.</p><h4>Penempatan Kode</h4><p>Dapat ditempatkan di baris baru secara mandiri atau di akhir baris setelah perintah kode, diawali dengan simbol pagar (<code class="inline">#</code>).</p></div><div class="code-block"><pre><span class="c"># Komentar baris penuh: Program cetak salam</span>
+# Output: Halo, Dunia!</pre></div><h3>Komentar dalam Kode</h3><div class="meta-box"><h4>Kegunaan / Fungsi</h4><p>Komentar digunakan untuk menulis catatan penjelas di dalam kode sumber. Komentar sepenuhnya <strong>diabaikan oleh interpreter Python</strong> dan tidak akan dieksekusi.</p><h4>Penempatan Kode</h4><p>Dapat ditempatkan di baris baru secara mandiri atau di akhir baris setelah perintah kode, diawali dengan simbol pagar (<code class="inline">#</code>).</p></div><div class="code-block"><pre><span class="c"># Komentar baris penuh: Program cetak salam</span>
 <span class="f">print</span>(<span class="s">"Selamat Belajar Python!"</span>)  <span class="c"># Komentar di ujung baris</span></pre></div><div class="note"><strong>Tips Belajar:</strong> Selalu biasakan menulis kode secara mandiri dan eksperimen dengan mengubah teks di dalam <code class="inline">print()</code>.</div>`
             },
             {
                 title: "Sub Bab 2. Variabel & Tipe Data",
-                content: `<p>Variabel adalah wadah atau tempat penyimpanan di dalam memori komputer yang digunakan untuk menampung nilai data. Di Python, kamu tidak perlu mendeklarasikan tipe data secara manual karena Python mendeteksinya secara otomatis saat pemberian nilai (assignment).</p><div class="meta-box"><h4>Kegunaan Variabel</h4><p>Menyimpan data (seperti angka, teks, atau status) agar dapat dipanggil, diubah, dan digunakan kembali di bagian program lainnya.</p><h4>Penempatan Kode</h4><p>Biasanya didefinisikan di bagian awal program atau sebelum variabel tersebut digunakan dalam operasi atau perhitungan.</p></div><div class="code-block"><pre>nama   = <span class="s">"Budi"</span>      <span class="c"># Tipe data String (teks)</span>
-umur   = <span class="n">20</span>            <span class="c"># Tipe data Integer (bilangan bulat)</span>
-tinggi = <span class="n">172.5</span>       <span class="c"># Tipe data Float (bilangan desimal)</span>
-aktif  = <span class="k">True</span>          <span class="c"># Tipe data Boolean (True / False)</span></pre></div><h3>Tipe Data Utama di Python</h3><ul><li><strong>String (<code class="inline">str</code>):</strong> Kumpulan karakter atau teks yang diapit tanda kutip tunggal atau ganda.</li><li><strong>Integer (<code class="inline">int</code>):</strong> Bilangan bulat tanpa komponen desimal.</li><li><strong>Float (<code class="inline">float</code>):</strong> Bilangan pecahan atau desimal yang menggunakan tanda titik (<code class="inline">.</code>).</li><li><strong>Boolean (<code class="inline">bool</code>):</strong> Nilai kebenaran yang hanya memiliki dua kondisi yaitu <code class="inline">True</code> atau <code class="inline">False</code>.</li></ul><div class="meta-box"><h4>Kegunaan f-string (Formatted String)</h4><p>Memungkinkan penyisipan nilai variabel secara langsung ke dalam string dengan sangat rapi dan mudah dibaca tanpa operator penyambung (<code class="inline">+</code>).</p><h4>Penempatan Kode</h4><p>Ditulis di dalam fungsi cetak, diawali dengan huruf <code class="inline">f</code> sebelum tanda kutip pembuka, dan variabel dibungkus kurung kurawal <code class="inline">{variabel}</code>.</p></div><div class="code-block"><pre>nama = <span class="s">"Ani"</span>
-skor = <span class="n">95</span>
-<span class="f">print</span>(<span class="s">f"Halo </span><span class="n">{nama}</span><span class="s">, skor ujian kamu adalah </span><span class="n">{skor}</span><span class="s">."</span>)</pre></div>`
+                content: `<p>Variabel adalah wadah penyimpanan di memori komputer yang digunakan untuk menampung nilai data. Di Python, Anda tidak perlu mendeklarasikan tipe data secara manual (<em>Dynamic Typing</em>), karena Python akan mendeteksinya secara otomatis saat pemberian nilai (assignment).</p>
+<div class="meta-box">
+  <h4>Kegunaan Variabel</h4>
+  <p>Menyimpan data (angka, teks, status) agar dapat dipanggil, diubah, dan digunakan kembali di bagian program lainnya.</p>
+  <h4>Penempatan Kode</h4>
+  <p>Biasanya didefinisikan di awal program atau sebelum variabel tersebut digunakan dalam operasi atau perhitungan.</p>
+</div>
+<div class="code-block"><pre>nama   = <span class="s">"Budi"</span>      <span class="c"># String</span>
+umur   = <span class="n">20</span>            <span class="c"># Integer</span>
+tinggi = <span class="n">172.5</span>       <span class="c"># Float</span>
+aktif  = <span class="k">True</span>          <span class="c"># Boolean</span></pre></div>
+
+<h3>1. String (str)</h3>
+<div class="meta-box">
+  <h4>Penjelasan</h4>
+  <p>Kumpulan karakter atau teks yang diapit oleh tanda kutip tunggal (<code class="inline">' '</code>) atau ganda (<code class="inline">" "</code>).</p>
+  <h4>Kegunaan</h4>
+  <p>Menyimpan nama, alamat, pesan, URL, dan semua data berbentuk teks.</p>
+  <h4>Penempatan Kode</h4>
+  <p>Ditulis di mana saja saat membutuhkan data teks, diapit tanda kutip agar Python tidak menganggapnya sebagai nama variabel.</p>
+</div>
+<div class="code-block"><pre>pesan = <span class="s">"Selamat Belajar!"</span>
+nama  = <span class="s">'Andi'</span>
+<span class="f">print</span>(pesan + <span class="s">" "</span> + nama)</pre></div>
+
+<h3>2. Integer (int)</h3>
+<div class="meta-box">
+  <h4>Penjelasan</h4>
+  <p>Bilangan bulat tanpa komponen desimal, baik positif, negatif, maupun nol.</p>
+  <h4>Kegunaan</h4>
+  <p>Menghitung jumlah barang, skor game, umur, tahun, atau urutan data.</p>
+  <h4>Penempatan Kode</h4>
+  <p>Sering digunakan dalam operasi perhitungan matematika murni yang tidak memerlukan koma.</p>
+</div>
+<div class="code-block"><pre>skor   = <span class="n">100</span>
+jumlah = <span class="n">-5</span>
+tahun  = <span class="n">2024</span></pre></div>
+
+<h3>3. Float (float)</h3>
+<div class="meta-box">
+  <h4>Penjelasan</h4>
+  <p>Bilangan pecahan atau desimal yang menggunakan tanda titik (<code class="inline">.</code>) sebagai pemisah desimal.</p>
+  <h4>Kegunaan</h4>
+  <p>Menyimpan data uang, suhu, berat, jarak, persentase, atau hasil pembagian.</p>
+  <h4>Penempatan Kode</h4>
+  <p>Dipakai saat perhitungan memerlukan tingkat presisi lebih tinggi dibandingkan integer.</p>
+</div>
+<div class="code-block"><pre>pi     = <span class="n">3.14</span>
+suhu   = <span class="n">36.5</span>
+harga  = <span class="n">15000.50</span></pre></div>
+
+<h3>4. Boolean (bool)</h3>
+<div class="meta-box">
+  <h4>Penjelasan</h4>
+  <p>Tipe data logika yang hanya memiliki dua kemungkinan nilai: <code class="inline">True</code> (Benar) atau <code class="inline">False</code> (Salah).</p>
+  <h4>Kegunaan</h4>
+  <p>Mengontrol alur program melalui percabangan (<code class="inline">if</code>) dan perulangan, serta menandai status (aktif/tidak).</p>
+  <h4>Penempatan Kode</h4>
+  <p>Biasanya muncul sebagai hasil dari operasi perbandingan atau deklarasi status awal program.</p>
+</div>
+<div class="code-block"><pre>lulus = <span class="k">True</span>
+menang = <span class="k">False</span>
+cek   = (<span class="n">10</span> > <span class="n">5</span>)  <span class="c"># Hasilnya True</span></pre></div>
+
+<div class="note"><strong>Info Penting:</strong> Gunakan fungsi <code class="inline">type(variabel)</code> untuk mengecek tipe data apa yang sedang disimpan dalam variabel tersebut secara langsung di playground.</div>`
             },
             {
                 title: "Sub Bab 3. Operator",
@@ -431,6 +525,31 @@ mobilku = <span class="f">Mobil</span>(<span class="s">"Honda"</span>, <span cla
         ];
 
         let currentTopic = 0;
+        /* Progress level game - terhubung ke level-N.html */
+        const TOTAL_LEVELS = 10;
+        function renderLevels() {
+            const p = JSON.parse(localStorage.getItem('py_game_progress') || '{"unlocked": 1}');
+            const unlocked = p.unlocked || 1;
+            const clearedCount = Math.max(0, unlocked - 1);
+            
+            const countEl = document.getElementById('level-count');
+            if (countEl) countEl.innerText = `${clearedCount}/${TOTAL_LEVELS}`;
+            
+            const grid = document.getElementById('level-grid');
+            if (!grid) return;
+            
+            grid.innerHTML = Array.from({length: TOTAL_LEVELS}, (_, i) => {
+                const levelNum = i + 1;
+                const isLocked = levelNum > unlocked;
+                const cls = ['level-btn'];
+                if (levelNum < unlocked) cls.push('cleared');
+                if (isLocked) cls.push('locked');
+                
+                const action = isLocked ? 'disabled' : `onclick="window.location.href='levels/level-${levelNum}.html'"`;
+                const label = isLocked ? '🔒' : levelNum;
+                return `<button class="${cls.join(' ')}" ${action} title="Level ${levelNum}">${label}</button>`;
+            }).join('');
+        }
 
         function initLearn() {
             const container = document.getElementById('topic-container');
@@ -470,6 +589,7 @@ mobilku = <span class="f">Mobil</span>(<span class="s">"Honda"</span>, <span cla
             });
 
             showTopic(0);
+            renderLevels();
         }
 
         function showTopic(index) {

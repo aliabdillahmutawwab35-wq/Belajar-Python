@@ -54,7 +54,7 @@
         .site-header { position: sticky; top: 0; z-index: 50; background: var(--panel); border-bottom: 1px solid var(--border); box-shadow: var(--shadow); }
         .header-inner { max-width: 1140px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
         .brand { display: flex; align-items: center; gap: 12; font-weight: 800; font-size: 1.25rem; color: var(--bright); text-decoration: none; }
-        .brand .logo { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, var(--blue), var(--green)); display: grid; place-items: center; font-family: var(--mono); font-weight: 700; color: var(--bright); font-size: 0.95rem; box-shadow: 0 4px 12px rgba(var(--blue-rgb), 0.25); }
+        .brand .logo { width: 38px; height: 38px; object-fit: contain; flex-shrink: 0; display: block; }
 
         .header-controls { display: flex; align-items: center; gap: 12px; }
         .main-nav { display: flex; gap: 6px; background: var(--panel-2); padding: 5px; border-radius: 10px; border: 1px solid var(--border); }
