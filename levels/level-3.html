@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 3 - Game Akademi Python</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #1e293b;
+            --panel: #2d3748;
+            --panel-2: #4a5568;
+            --border: #718096;
+            --text: #e2e8f0;
+            --text-dim: #a0aec0;
+            --bright: #f7fafc;
+            --blue: #63b3ed;
+            --blue-hover: #4299e1;
+            --blue-rgb: 99, 179, 237;
+            --green: #68d391;
+            --green-rgb: 104, 211, 145;
+            --yellow: #f6e05e;
+            --red: #fc8181;
+            --red-rgb: 252, 129, 129;
+            --radius: 12px;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            --font: 'Plus Jakarta Sans', sans-serif;
+            --mono: 'Fira Code', monospace;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font);
+            min-height: 100vh;
+            background-image: url('../img/bg-pattern-python.png');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .header-controls { display: flex; align-items: center; gap: 12px; }
+        .theme-toggle-btn { background: var(--panel-2); border: 1px solid var(--border); color: var(--bright); width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; cursor: pointer; font-size: 1.1rem; transition: transform 0.2s, background-color 0.2s; }
+        .theme-toggle-btn:hover { transform: scale(1.05); background: var(--border); }
+        .site-header { position: sticky; top: 0; z-index: 50; background: var(--panel); border-bottom: 1px solid var(--border); box-shadow: var(--shadow); backdrop-filter: blur(10px); background: rgba(45, 55, 72, 0.95); }
+        .header-inner { max-width: 1140px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+        .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.25rem; color: var(--bright); text-decoration: none; }
+        .brand .logo { width: 38px; height: 38px; object-fit: contain; flex-shrink: 0; display: block; }
+        .main-nav { display: flex; gap: 6px; background: var(--panel-2); padding: 5px; border-radius: 10px; border: 1px solid var(--border); }
+        .nav-btn { border: none; background: transparent; color: var(--text-dim); font-weight: 600; font-size: 0.9rem; padding: 8px 18px; border-radius: 7px; cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.2s; }
+        .nav-btn:hover { color: var(--bright); text-shadow: 0 0 12px rgba(var(--blue-rgb), 0.8); }
+        .nav-btn.active { background: linear-gradient(135deg, var(--blue), #7f9cf5); color: var(--bright); box-shadow: 0 2px 10px rgba(var(--blue-rgb), 0.45); }
+        .wrap { max-width: 800px; margin: 0 auto; padding: 30px 20px 60px; width: 100%; }
+
+        .level-head { margin-bottom: 24px; text-align: center; }
+        .level-title { font-size: 2rem; color: var(--bright); font-weight: 800; margin-bottom: 8px; letter-spacing: -0.02em; }
+        .level-sub { color: var(--text-dim); font-size: 1rem; }
+
+        .progress-bar-wrap { background: var(--panel-2); border: 1px solid var(--border); border-radius: 999px; height: 10px; overflow: hidden; margin-bottom: 16px; }
+        .progress-bar { height: 100%; background: linear-gradient(90deg, var(--green), var(--blue)); width: 0%; transition: width 0.5s ease; }
+
+        .question-card { background: var(--panel); border: 2px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 20px; box-shadow: var(--shadow); position: relative; }
+        .question-card.solved { border-color: var(--green); background: rgba(var(--green-rgb), 0.08); }
+        .question-card.wrong { border-color: var(--red); background: rgba(var(--red-rgb), 0.08); }
+        .q-num { display: inline-block; width: 28px; height: 28px; border-radius: 8px; background: var(--panel-2); border: 1px solid var(--border); color: var(--blue); font-weight: 800; font-size: 0.85rem; line-height: 26px; text-align: center; margin-right: 10px; }
+        .q-text { font-size: 1.1rem; font-weight: 700; color: var(--bright); margin-bottom: 16px; line-height: 1.5; }
+
+        .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
+        .option-btn { 
+            background: var(--panel); border: 1px solid var(--border); color: var(--text); 
+            padding: 14px 16px; border-radius: 10px; font-size: 0.95rem; font-weight: 600; 
+            cursor: pointer; transition: all 0.2s; text-align: left;
+        }
+        .option-btn:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); background: rgba(var(--blue-rgb), 0.08); box-shadow: 0 0 16px rgba(var(--blue-rgb), 0.3); transform: translateY(-2px); }
+        .option-btn.selected { background: linear-gradient(135deg, var(--blue), #7f9cf5); color: #fff; border-color: var(--blue); box-shadow: 0 0 20px rgba(var(--blue-rgb), 0.5); }
+        .option-btn.correct { background: linear-gradient(135deg, #38a169, var(--green)); color: #fff; border-color: var(--green); box-shadow: 0 0 18px rgba(var(--green-rgb), 0.5); }
+        .option-btn.wrong { background: linear-gradient(135deg, #e53e3e, var(--red)); color: #fff; border-color: var(--red); box-shadow: 0 0 18px rgba(var(--red-rgb), 0.5); }
+        .option-btn:disabled { cursor: not-allowed; }
+
+        .feedback { margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; display: none; }
+        .feedback.correct { color: var(--green); background: rgba(var(--green-rgb), 0.12); border: 1px solid rgba(var(--green-rgb), 0.3); }
+        .feedback.wrong { color: var(--red); background: rgba(var(--red-rgb), 0.12); border: 1px solid rgba(var(--red-rgb), 0.3); }
+
+        .level-actions { display: flex; gap: 12px; justify-content: center; margin-top: 30px; flex-wrap: wrap; }
+        .ghost-btn { background: transparent; border: 1px solid var(--border); color: var(--text); padding: 12px 24px; border-radius: 9px; font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: all 0.2s; text-decoration: none; display: inline-block; }
+        .ghost-btn:hover { border-color: var(--blue); color: var(--bright); background: var(--panel-2); box-shadow: 0 0 16px rgba(var(--blue-rgb), 0.35); transform: translateY(-2px); }
+        .primary-btn { 
+            background: linear-gradient(135deg, #0284c7, #2563eb); 
+            border: none; color: #ffffff; padding: 12px 24px; border-radius: 9px; 
+            font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: all 0.3s; 
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4); text-transform: uppercase; letter-spacing: 0.05em; 
+        }
+        .primary-btn:hover { background: linear-gradient(135deg, #0369a1, #1d4ed8); transform: translateY(-3px); box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6); }
+        .primary-btn:disabled { background: var(--panel-2); color: var(--text-dim); box-shadow: none; opacity: 0.6; transform: none; cursor: not-allowed; }
+        .restart-btn { background: var(--panel-2); border: 1px solid var(--border); color: var(--yellow); padding: 12px 24px; border-radius: 9px; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: all 0.2s; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+        .restart-btn:hover { border-color: var(--yellow); color: #fff; background: var(--border); box-shadow: 0 0 18px rgba(246, 224, 94, 0.45); transform: translateY(-2px); }
+
+        .stars-wrap { display: flex; justify-content: center; gap: 10px; margin: 16px 0; font-size: 2rem; }
+        .star { opacity: 0.2; transition: all 0.3s; color: var(--yellow); }
+        .star.filled { opacity: 1; transform: scale(1.1); }
+
+        .stats-wrap { display: flex; justify-content: center; gap: 24px; margin-bottom: 20px; text-align: center; }
+        .stat { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 20px; min-width: 100px; }
+        .stat-label { font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+        .stat-value { font-size: 1.5rem; font-weight: 800; color: var(--bright); }
+
+        .site-footer { border-top: 1px solid var(--border); padding: 24px; text-align: center; font-size: 0.88rem; color: var(--text-dim); background: var(--panel); margin-top: 40px; }
+
+        @media (max-width: 640px) {
+            .options-grid { grid-template-columns: 1fr; }
+            .level-actions { flex-direction: column; }
+            .ghost-btn, .primary-btn, .restart-btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+        <header class="site-header">
+        <div class="header-inner">
+            <a href="../index.html" class="brand">
+                <img src="../img/logo.png" alt="Logo Python" class="logo">
+                Akademi Python
+            </a>
+            <div class="header-controls">
+                <nav class="main-nav" aria-label="Navigasi utama">
+                    <a href="../belajar.html" class="nav-btn">Belajar Materi</a>
+                    <a href="../ujian.html" class="nav-btn">Ujian</a>
+                    <a href="../game.html" class="nav-btn">Game</a>
+                </nav>
+                <button class="theme-toggle-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="Ubah Tema">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <div class="level-head">
+            <div class="level-title">Level 3 <span style="color:var(--yellow);font-weight:600;">⭐ Operator</span></div>
+            <div class="level-sub">5 Soal • 3 Nyawa</div>
+            <div class="progress-bar-wrap">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+        </div>
+
+        <div class="stats-wrap">
+            <div class="stat">
+                <div class="stat-label">Nyawa</div>
+                <div class="stat-value" id="life-value">❤️❤️❤️</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">Skor</div>
+                <div class="stat-value" id="score-value">0</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">Level</div>
+                <div class="stat-value">3/10</div>
+            </div>
+        </div>
+
+        <div class="stars-wrap" id="stars-wrap">
+            <span class="star" id="star-1">★</span>
+            <span class="star" id="star-2">★</span>
+            <span class="star" id="star-3">★</span>
+        </div>
+
+        <div id="question-container"></div>
+
+        <div class="level-actions" id="action-buttons">
+            <button class="restart-btn" onclick="restartLevel()">🔄 Restart Level</button>
+            <button class="primary-btn" id="next-btn" onclick="nextLevel()" disabled>Selesaikan Level</button>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        Akademi Python &bull; Game Edukasi
+    </footer>
+
+    <script>
+        // ==================== DATA LEVEL 2 ====================
+        const LEVEL_QUESTIONS = [{"question": "Hasil dari 10 // 3 adalah?", "options": ["3.33", "1", "3.0", "3"], "answer": 3, "explain": "Pembagian bulat (//) membuang sisa, hasilnya 3."}, {"question": "Operator untuk sisa bagi adalah?", "options": ["%", "//", "/", "**"], "answer": 0, "explain": "Tanda % adalah modulus (sisa bagi)."}, {"question": "Hasil dari 2 ** 4 adalah?", "options": ["8", "16", "6", "32"], "answer": 1, "explain": "2 pangkat 4 = 16."}, {"question": "Hasil dari 5 % 2 adalah?", "options": ["2", "0", "1", "2.5"], "answer": 2, "explain": "5 dibagi 2 sisanya 1."}, {"question": "Hasil dari 3 * 2 + 1 adalah?", "options": ["9", "6", "12", "7"], "answer": 3, "explain": "Perkalian dulu: 3*2=6, lalu +1 = 7."}];
+
+        // ==================== STATE ====================
+        const TOTAL_LIVES = 3;
+        let currentQ = 0;
+        let lives = TOTAL_LIVES;
+        let score = 0;
+        let answered = false;
+        let answeredCorrectly = false;
+        let answeredIdx = null;
+
+        // Load saved progress for THIS level
+        function loadLevelProgress() {
+            const key = 'py_level_3_progress';
+            try {
+                const p = JSON.parse(localStorage.getItem(key));
+                if (p && p.completed) {
+                    updateGlobalProgress(3);
+                }
+            } catch(e) {}
+        }
+        loadLevelProgress();
+
+        function updateGlobalProgress(levelNum) {
+            try {
+                const gKey = 'py_game_progress';
+                const p = JSON.parse(localStorage.getItem(gKey) || '{}');
+                p.unlocked = Math.max(p.unlocked || 1, levelNum + 1);
+                p.stars = p.stars || {};
+                p.best = p.best || {};
+                localStorage.setItem(gKey, JSON.stringify(p));
+            } catch(e) {}
+        }
+
+        // ==================== RENDER ====================
+            (function checkLevelAccess() {
+        const p = JSON.parse(localStorage.getItem('py_game_progress') || '{"unlocked": 1}');
+        const unlocked = p.unlocked || 1;
+        if (3 > unlocked) {
+            alert('Level ini masih terkunci! Selesaikan level sebelumnya dulu.');
+            window.location.href = '../belajar.html';
+        }
+    })();
+function renderQuestion() {
+            const q = LEVEL_QUESTIONS[currentQ];
+            const container = document.getElementById('question-container');
+            const progress = ((currentQ) / LEVEL_QUESTIONS.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+
+            let html = `
+                <div class="question-card" id="q-card-${currentQ}">
+                    <div style="display:flex; align-items:center; margin-bottom:16px;">
+                        <span class="q-num">${currentQ + 1}</span>
+                        <div class="q-text">${q.question}</div>
+                    </div>
+                    <div class="options-grid">
+                        ${q.options.map((opt, i) => `
+                            <button class="option-btn" onclick="selectOption(${i})">${opt}</button>
+                        `).join('')}
+                    </div>
+                    <div class="feedback ${answeredCorrectly ? 'correct' : 'wrong'}" id="feedback-${currentQ}" style="${answered ? 'display:block' : 'display:none'};">
+                        ${answered ? (answeredCorrectly ? '✅ Benar! ' : '❌ Salah. ') + q.explain : ''}
+                    </div>
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+
+        renderQuestion();
+
+        // ==================== LOGIC ====================
+        function selectOption(idx) {
+            if (answered) return;
+            answered = true;
+            const q = LEVEL_QUESTIONS[currentQ];
+            answeredIdx = idx;
+            answeredCorrectly = (idx === q.answer);
+            if (answeredCorrectly) {
+                score += 100;
+                document.getElementById('score-value').innerText = score;
+            } else {
+                lives -= 1;
+                document.getElementById('life-value').innerText = '❤️'.repeat(lives);
+            }
+
+            renderQuestion();
+            document.getElementById('feedback-' + currentQ).style.display = 'block';
+
+            // Mark buttons
+            setTimeout(() => {
+                const btns = document.querySelectorAll('.option-btn');
+                btns.forEach((b, i) => {
+                    b.disabled = true;
+                    if (i === q.answer) b.classList.add('correct');
+                    if (i === idx && !answeredCorrectly) b.classList.add('wrong');
+                });
+                if (answeredCorrectly) {
+                    document.getElementById('q-card-' + currentQ).classList.add('solved');
+                }
+            }, 50);
+
+            // Auto next or game over
+            setTimeout(() => {
+                if (answeredCorrectly) {
+                    if (currentQ < LEVEL_QUESTIONS.length - 1) {
+                        currentQ++;
+                        renderQuestion();
+                        answered = false;
+                        answeredIdx = null;
+                    } else {
+                        finishLevel();
+                    }
+                } else {
+                    if (lives <= 0) {
+                        showGameOver();
+                    } else {
+                        answered = false;
+                        answeredIdx = null;
+                        renderQuestion();
+                    }
+                }
+            }, 1500);
+        }
+
+        function finishLevel() {
+            updateGlobalProgress(3);
+            document.getElementById('next-btn').disabled = false;
+            document.getElementById('next-btn').innerText = '✅ Lanjut ke Level 4';
+            const stars = lives >= 3 ? 3 : lives === 2 ? 2 : 1;
+            for (let i = 1; i <= 3; i++) {
+                document.getElementById('star-' + i).classList.toggle('filled', i <= stars);
+            }
+            document.getElementById('stars-wrap').style.display = 'flex';
+        }
+
+        function nextLevel() {
+            window.location.href = 'level-4.html';
+        }
+
+        function restartLevel() {
+            lives = TOTAL_LIVES;
+            score = 0;
+            currentQ = 0;
+            answered = false;
+            answeredIdx = null;
+            document.getElementById('life-value').innerText = '❤️'.repeat(lives);
+            document.getElementById('score-value').innerText = score;
+            document.getElementById('progress-bar').style.width = '0%';
+            document.getElementById('action-buttons').innerHTML = `<button class='restart-btn' onclick='restartLevel()'>🔄 Restart Level</button><button class='primary-btn' id='next-btn' onclick='nextLevel()' disabled>Selesaikan Level</button>`;
+            document.getElementById('next-btn').disabled = true;
+            document.getElementById('next-btn').innerText = 'Selesaikan Level';
+            document.getElementById('stars-wrap').style.display = 'none';
+            renderQuestion();
+        }
+
+        function showGameOver() {
+            document.getElementById('question-container').innerHTML = `
+                <div class="question-card wrong" style="text-align:center;">
+                    <div style="font-size:3rem;margin-bottom:16px;">💀</div>
+                    <div class="q-text">Nyawa Habis!</div>
+                    <p style="color:var(--text-dim);margin-top:10px;">Skor kamu: ${score}</p>
+                </div>
+            `;
+            document.getElementById('action-buttons').innerHTML = `
+                <button class="restart-btn" onclick="restartLevel()">🔄 Coba Lagi</button>
+            `;
+        }
+    
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('py_theme', theme);
+            const btn = document.getElementById('theme-toggle');
+            if (btn) btn.innerText = theme === 'light' ? '☀️' : '🌙';
+        }
+        function toggleTheme() {
+            const current = localStorage.getItem('py_theme') || 'dark';
+            setTheme(current === 'dark' ? 'light' : 'dark');
+        }
+        (function() { setTheme(localStorage.getItem('py_theme') || 'dark'); })();
+    </script>
+</body>
+</html>
